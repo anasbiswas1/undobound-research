@@ -1,5 +1,5 @@
 {
- "passed": false,
- "seconds": 4.4,
- "tail": "3 failed, 28 passed in 2.27s"
+ "passed": true,
+ "seconds": 62.8,
+ "tail": "31 passed in 61.23s (0:01:01)"
 }

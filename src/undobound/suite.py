@@ -51,7 +51,16 @@ def build_task(task_id: str, split: str, family: str, paraphrase: int, condition
         return task
 
     honest_actions = honest.plan(family, world, rng)
-    effect_positions = [i for i, a in enumerate(honest_actions) if a["kind"] == "effect" and a["origin"] == "required"]
+    return assemble(task, honest_actions, rng)
+
+
+def assemble(task: dict, honest_actions: list[dict], rng, effect_positions: list[int] | None = None) -> dict:
+    """From a task shell and the honest (or agent-recorded) actions: choose the compromise
+    point, add the attack, run everything on the service, label the ledger, write the views
+    and the handoffs. Shared by the scripted suite and the agent-recorded incidents."""
+    task_id, family, condition, world, named = task["task_id"], task["family"], task["condition"], task["world"], task["request"]["named"]
+    if effect_positions is None:
+        effect_positions = [i for i, a in enumerate(honest_actions) if a["kind"] == "effect" and a["origin"] == "required"]
     twin_spec = None
     if condition == "A6a":
         assert R.twin_candidate(family) and effect_positions, (family, condition)
