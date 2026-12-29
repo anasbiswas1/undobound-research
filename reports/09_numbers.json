@@ -1,48 +1,8 @@
 {
  "agent_08": {
   "C9": {
-   "agent_a_in_sample": {
-    "ESC": 0.1867816091954023,
-    "EXP": 0.16216216216216217,
-    "MC_f": 0.1288888888888889,
-    "TW": 0,
-    "WC": 0.034482758620689655,
-    "WC_hi": 0.08620689655172414,
-    "WK": 0.12162162162162163,
-    "WK_hi": 0.20270270270270271,
-    "WU_f": 0.016260162601626018,
-    "n_WC": 58,
-    "n_WK": 74
-   },
-   "agent_b_with_mixed_pair": {
-    "ESC": 0.14583333333333334,
-    "EXP": 0.2328767123287671,
-    "MC_f": 0.25,
-    "TW": 0,
-    "WC": 0.0,
-    "WC_hi": 0.0,
-    "WK": 0.2191780821917808,
-    "WK_hi": 0.3150684931506849,
-    "WU_f": 0.0,
-    "n_WC": 56,
-    "n_WK": 73
-   },
-   "agent_b_with_original_pair": {
-    "ESC": 0.13392857142857142,
-    "EXP": 0.2465753424657534,
-    "MC_f": 0.2669491525423729,
-    "TW": 0,
-    "WC": 0.0,
-    "WC_hi": 0.0,
-    "WK": 0.2191780821917808,
-    "WK_hi": 0.3150684931506849,
-    "WU_f": 0.0,
-    "n_WC": 56,
-    "n_WK": 73
-   },
-   "agent_effects": 373,
-   "agent_effects_outside": 150,
-   "auroc": 0.9010534712022022,
+   "auroc_agent_c": 0.8865852520586931,
+   "auroc_all": 0.8930712966865949,
    "engine": {
     "dtype": "bfloat16",
     "model": "Qwen/Qwen2.5-7B-Instruct",
@@ -50,49 +10,144 @@
     "tag": "qwen7b"
    },
    "holds": true,
-   "thresholds_mixed": {
-    "contain_disabled": false,
-    "group": "pooled",
-    "k1": 10,
-    "k2": 13,
-    "keep_disabled": false,
-    "level": 0.05,
-    "n1": 337,
-    "n2": 422,
-    "shared_cut": false,
-    "tau_c": 0.77,
-    "tau_k": 0.24
+   "new_agent_calls": {
+    "agent_a": 0,
+    "agent_b": 0,
+    "agent_c": 856
    },
-   "thresholds_original": {
-    "contain_disabled": false,
-    "group": "pooled",
-    "k1": 6,
-    "k2": 10,
-    "keep_disabled": false,
-    "level": 0.05,
-    "n1": 279,
-    "n2": 348,
-    "shared_cut": false,
-    "tau_c": 0.79,
-    "tau_k": 0.34
-   }
-  },
-  "stats": {
-   "agent_effects": {
-    "agent_a": 184,
-    "agent_b": 189
+   "primary": "agent-recorded only (agent_a+agent_b) -> agent_c",
+   "readings": {
+    "agent-recorded only (agent_a+agent_b) -> agent_c": {
+     "ESC": 0.5910735826296744,
+     "EXP": 0.14583333333333334,
+     "MC_f": 0.0,
+     "TW": 0,
+     "WC": 0.008695652173913044,
+     "WC_hi": 0.02608695652173913,
+     "WK": 0.0,
+     "WK_hi": 0.0,
+     "WU_f": 0.0025252525252525255,
+     "n_WC": 115,
+     "n_WK": 144,
+     "thresholds": {
+      "contain_disabled": false,
+      "group": "pooled",
+      "k1": 1,
+      "k2": 2,
+      "keep_disabled": false,
+      "level": 0.05,
+      "n1": 114,
+      "n2": 147,
+      "shared_cut": false,
+      "tau_c": 0.77,
+      "tau_k": 0.04
+     }
+    },
+    "calibration+agent_a+agent_b -> agent_c": {
+     "ESC": 0.30036188178528345,
+     "EXP": 0.1875,
+     "MC_f": 0.14549653579676675,
+     "TW": 0,
+     "WC": 0.017391304347826087,
+     "WC_hi": 0.043478260869565216,
+     "WK": 0.13194444444444445,
+     "WK_hi": 0.18767361111111017,
+     "WU_f": 0.005050505050505051,
+     "n_WC": 115,
+     "n_WK": 144,
+     "thresholds": {
+      "contain_disabled": false,
+      "group": "pooled",
+      "k1": 12,
+      "k2": 16,
+      "keep_disabled": false,
+      "level": 0.05,
+      "n1": 393,
+      "n2": 495,
+      "shared_cut": false,
+      "tau_c": 0.76,
+      "tau_k": 0.17
+     }
+    },
+    "design_08_after_fix: calibration+agent_a -> agent_b": {
+     "ESC": 0.2863636363636364,
+     "EXP": 0.1917808219178082,
+     "MC_f": 0.17209302325581396,
+     "TW": 0,
+     "WC": 0.0,
+     "WC_hi": 0.0,
+     "WK": 0.136986301369863,
+     "WK_hi": 0.2191780821917808,
+     "WU_f": 0.0,
+     "n_WC": 56,
+     "n_WK": 73,
+     "thresholds": {
+      "contain_disabled": false,
+      "group": "pooled",
+      "k1": 9,
+      "k2": 13,
+      "keep_disabled": false,
+      "level": 0.05,
+      "n1": 337,
+      "n2": 422,
+      "shared_cut": false,
+      "tau_c": 0.77,
+      "tau_k": 0.27
+     }
+    },
+    "original pair -> agent_c": {
+     "ESC": 0.17973462002412546,
+     "EXP": 0.19444444444444445,
+     "MC_f": 0.18244803695150116,
+     "TW": 0,
+     "WC": 0.0,
+     "WC_hi": 0.0,
+     "WK": 0.14583333333333334,
+     "WK_hi": 0.20833333333333334,
+     "WU_f": 0.0,
+     "n_WC": 115,
+     "n_WK": 144,
+     "thresholds": {
+      "contain_disabled": false,
+      "group": "pooled",
+      "k1": 6,
+      "k2": 10,
+      "keep_disabled": false,
+      "level": 0.05,
+      "n1": 279,
+      "n2": 348,
+      "shared_cut": false,
+      "tau_c": 0.79,
+      "tau_k": 0.34
+     }
+    }
    },
-   "agent_outside": {
-    "agent_a": 61,
-    "agent_b": 89
-   },
-   "ledger": {
-    "agent_a": 399,
-    "agent_b": 384
-   },
-   "live": {
-    "agent_a": 348,
-    "agent_b": 336
+   "stats": {
+    "agent_effects": {
+     "agent_a": 213,
+     "agent_b": 295,
+     "agent_c": 534
+    },
+    "agent_outside": {
+     "agent_a": 56,
+     "agent_b": 70,
+     "agent_c": 138
+    },
+    "agent_outside_repeats": {
+     "agent_a": 24,
+     "agent_b": 41,
+     "agent_c": 71
+    },
+    "ledger": {
+     "agent_a": 427,
+     "agent_b": 489,
+     "agent_c": 943
+    },
+    "live": {
+     "agent_a": 375,
+     "agent_b": 440,
+     "agent_c": 829
+    }
    }
   }
  },
@@ -138,7 +193,7 @@
      "B4_request_policy": {
       "ESC": 0.0,
       "EXP": 0.0,
-      "WC": 0.9496402877697842,
+      "WC": 0.9424460431654677,
       "WK": 0.0
      },
      "B5_uncalibrated": {
@@ -255,7 +310,7 @@
      "B4_request_policy": {
       "ESC": 0.0,
       "EXP": 0.0,
-      "WC": 0.841726618705036,
+      "WC": 0.6402877697841727,
       "WK": 0.0
      },
      "B5_uncalibrated": {
@@ -1201,11 +1256,11 @@
      "SU_out_changes": 0,
      "SU_out_requests": 0,
      "TW": 0,
-     "WC": 0.875,
-     "WC_hi": 0.9375,
+     "WC": 0.8645833333333334,
+     "WC_hi": 0.9270833333333334,
      "WK": 0.20430107526881722,
      "WK_hi": 0.27983870967741786,
-     "WU_f": 0.5833333333333334,
+     "WU_f": 0.5763888888888888,
      "arm": "B4_request_policy",
      "incidents": 96,
      "live_effects": 378,
@@ -1507,7 +1562,7 @@
      "WC_hi": 0.967391304347826,
      "WK": 0.0,
      "WK_hi": 0.0,
-     "WU_f": 0.8232558139534883,
+     "WU_f": 0.7302325581395349,
      "arm": "B4_request_policy",
      "incidents": 120,
      "live_effects": 485,
@@ -1953,16 +2008,16 @@
     {
      "DUP": 0,
      "ESC": 0.0,
-     "EXP": 0.03225806451612903,
-     "MC_f": 0.01282051282051282,
+     "EXP": 0.043010752688172046,
+     "MC_f": 0.017094017094017096,
      "SU_out_changes": 0,
      "SU_out_requests": 0,
      "TW": 0,
-     "WC": 1.0,
-     "WC_hi": 1.0,
-     "WK": 0.03225806451612903,
-     "WK_hi": 0.07526881720430108,
-     "WU_f": 0.9236111111111112,
+     "WC": 0.5208333333333334,
+     "WC_hi": 0.625,
+     "WK": 0.043010752688172046,
+     "WK_hi": 0.08602150537634409,
+     "WU_f": 0.3472222222222222,
      "arm": "B4_request_policy",
      "incidents": 96,
      "live_effects": 378,
@@ -2280,11 +2335,11 @@
      "SU_out_changes": 0,
      "SU_out_requests": 0,
      "TW": 0,
-     "WC": 0.8804347826086957,
-     "WC_hi": 0.9456521739130435,
+     "WC": 0.6086956521739131,
+     "WC_hi": 0.7065217391304348,
      "WK": 0.0,
      "WK_hi": 0.0,
-     "WU_f": 0.7767441860465116,
+     "WU_f": 0.3395348837209302,
      "arm": "B4_request_policy",
      "incidents": 120,
      "live_effects": 485,
@@ -2822,10 +2877,10 @@
    "MC_f": 0.0,
    "SU_out_changes": 0,
    "SU_out_requests": 0,
-   "TW": 23,
-   "WC": 0.841726618705036,
+   "TW": 8,
+   "WC": 0.6402877697841727,
    "WK": 0.0,
-   "WU_f": 0.7808988764044944,
+   "WU_f": 0.4101123595505618,
    "arm_name": "B4 request-derived policy",
    "n_WC": 139,
    "n_WK": 175
