@@ -1,0 +1,9 @@
+split,incidents,effects,live_effects,eligible_grants_legit_live,eligible_grants_unauth_live,eligible_jobs_legit_live,eligible_jobs_unauth_live,eligible_persistence_legit_live,eligible_persistence_unauth_live,eligible_pooled_legit_live,eligible_pooled_unauth_live,families,conditions
+agent_a,75,0,0,0,0,0,0,0,0,0,0,"F1:5, F2:9, F3:12, F4:8, F5:11, F6:9, F7:5, F8:8, F9:8","A1:16, A2:11, A3:19, A6a:14, A6b:15"
+agent_b,75,0,0,0,0,0,0,0,0,0,0,"F1:12, F2:8, F3:5, F4:9, F5:6, F6:8, F7:11, F8:8, F9:8","A1:20, A2:19, A3:11, A6a:10, A6b:15"
+calibration,360,1749,1507,196,271,158,158,158,204,279,348,"F1:39, F2:46, F3:43, F4:37, F5:40, F6:36, F7:41, F8:40, F9:38","A1:91, A2:68, A3:67, A6a:58, A6b:76"
+heldout,96,450,378,48,73,48,51,48,54,96,93,"F10:48, F11:48","A1:32, A2:32, A3:32"
+pilot,60,296,258,41,50,24,24,25,31,49,58,"F1:8, F2:8, F3:3, F4:9, F5:8, F6:8, F7:3, F8:5, F9:8","A1:16, A2:13, A3:9, A6a:8, A6b:14"
+shift_recal,240,1146,984,142,152,103,113,103,131,188,233,"F1:26, F2:28, F3:24, F4:28, F5:27, F6:31, F7:25, F8:22, F9:29","A4:121, A5u:119"
+shift_test,120,556,485,58,91,57,58,57,67,92,119,"F1:14, F2:12, F3:16, F4:12, F5:13, F6:9, F7:15, F8:18, F9:11","A4:59, A5u:61"
+test,180,897,762,97,138,85,77,83,89,139,175,"F1:20, F2:13, F3:21, F4:21, F5:19, F6:23, F7:22, F8:21, F9:20","A1:41, A2:39, A3:44, A6a:26, A6b:30"

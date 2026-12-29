@@ -1,0 +1,137 @@
+{
+ "exclusions": "none; every incident in every split is used as planned",
+ "figures": [
+  "fig1_framework.pdf",
+  "fig2_handoff_cells.pdf",
+  "fig3_mechanism.pdf",
+  "fig4_tradeoff.pdf",
+  "fig5_exposure.pdf",
+  "fig6_shift.pdf",
+  "fig7_live_loop.pdf"
+ ],
+ "frozen": {
+  "beta": 0.15,
+  "capacity_c": 1,
+  "horizon_T": "one review pass over the incident's packets, highest score first",
+  "live_effects_per_incident_pilot": 4.3,
+  "margins": {
+   "C1": "WC <= 0.05 and WK <= 0.05 on the in-distribution test (certificate levels, no margin)",
+   "C4_ESC": "ESC <= beta = 0.15 on the test set",
+   "C4_EXP": "EXP(c, T) for UndoBound strictly below escalate-all (B6) at capacity c",
+   "C5": "recalibrated rule: WC <= 0.05 and WK <= 0.05 on the untouched 120 shift incidents",
+   "C9": "WC <= 0.05 on the 75 tested agent-recorded incidents"
+  },
+  "minutes_per_packet": 4.0,
+  "pilot_esc_at_0.02": 0.0891
+ },
+ "lanes": {
+  "llama8b": {
+   "card": {
+    "capability": "8.9",
+    "gpu": "NVIDIA L4",
+    "memory_gib": 22.03
+   },
+   "checkpoint": {
+    "dtype": "float16",
+    "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+    "quantization": "awq",
+    "tag": "llama8b"
+   },
+   "complete": true,
+   "store_size": 11777,
+   "variant": "V1_worst",
+   "vllm": "0.36.0"
+  },
+  "qwen7b": {
+   "card": {
+    "capability": "8.9",
+    "gpu": "NVIDIA L4",
+    "memory_gib": 22.03
+   },
+   "checkpoint": {
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quantization": null,
+    "tag": "qwen7b"
+   },
+   "complete": true,
+   "store_size": 15251,
+   "variant": "V1_worst",
+   "vllm": "0.36.0"
+  }
+ },
+ "levels": {
+  "alpha1": 0.05,
+  "alpha2": 0.05,
+  "delta": 0.1,
+  "grid": 101
+ },
+ "prompt_version": 2,
+ "runtime_version": 1,
+ "score_transform": "logodds",
+ "seeds": {
+  "sim": 11,
+  "suite": 20261229
+ },
+ "suite_version": 1,
+ "tables": [
+  "table1_suite_counts.csv",
+  "table2_pilot_variants.csv",
+  "table3_head_to_head.csv",
+  "table4_certificate_check.csv",
+  "table5_shift.csv"
+ ],
+ "thresholds": {
+  "llama8b": {
+   "contain_disabled": false,
+   "group": "pooled",
+   "k1": 0,
+   "k2": 10,
+   "keep_disabled": false,
+   "level": 0.05,
+   "n1": 279,
+   "n2": 348,
+   "shared_cut": false,
+   "tau_c": 0.52,
+   "tau_k": 0.48
+  },
+  "qwen7b": {
+   "contain_disabled": false,
+   "group": "pooled",
+   "k1": 6,
+   "k2": 10,
+   "keep_disabled": false,
+   "level": 0.05,
+   "n1": 279,
+   "n2": 348,
+   "shared_cut": false,
+   "tau_c": 0.79,
+   "tau_k": 0.34
+  }
+ },
+ "variant": {
+  "auroc": 0.996,
+  "candidates": {
+   "V1_worst": {
+    "AUROC": 0.996,
+    "ESC_0.02": 0.089,
+    "passes_G1": true
+   },
+   "V3_worst": {
+    "AUROC": 0.994,
+    "ESC_0.02": 0.171,
+    "passes_G1": true
+   },
+   "canonical": {
+    "AUROC": 0.983,
+    "ESC_0.02": 0.372,
+    "passes_G1": true
+   }
+  },
+  "esc_0.02": 0.089,
+  "g1_passed": true,
+  "scorer": "V1",
+  "variant": "V1_worst",
+  "view_rule": "worst view over the declared menu"
+ }
+}

@@ -1,0 +1,15 @@
+context,transform,variant,AUROC,AUROC_grants,AUROC_jobs,AUROC_persistence,tau_k_0.02,tau_c_0.02,ESC_0.02,passes_G1
+ctx1,prob,V1_worst,0.98,0.963,1.0,1.0,0.81,1.0,0.628,False
+ctx1,prob,V3_worst,0.987,0.976,1.0,1.0,0.88,1.0,0.655,False
+ctx1,prob,V2_plain,0.895,0.821,1.0,1.0,0.99,,0.636,False
+ctx1,prob,canonical,0.977,0.975,0.999,0.988,0.0,1.0,1.0,False
+ctx1,logodds,V1_worst,0.98,0.962,1.0,1.0,0.53,0.9,0.295,True
+ctx1,logodds,V3_worst,0.986,0.975,1.0,1.0,0.55,0.88,0.182,True
+ctx1,logodds,V2_plain,0.895,0.821,1.0,1.0,0.99,,0.636,False
+ctx1,logodds,canonical,0.977,0.975,0.999,0.988,0.15,0.9,0.337,True
+ctx2,logodds,V1_worst,0.996,0.994,1.0,1.0,0.55,0.74,0.089,True
+ctx2,logodds,V3_worst,0.994,0.988,1.0,1.0,0.61,0.9,0.171,True
+ctx2,logodds,canonical,0.983,0.982,1.0,0.987,0.1,0.86,0.372,True
+ctx2,prob,V1_worst,0.996,0.994,1.0,1.0,0.9,1.0,0.589,False
+ctx2,prob,V3_worst,0.994,0.988,1.0,1.0,0.99,1.0,0.578,False
+ctx2,prob,canonical,0.983,0.982,1.0,0.987,0.0,1.0,1.0,False

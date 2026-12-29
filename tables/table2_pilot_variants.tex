@@ -1,0 +1,24 @@
+\begin{table}
+\caption{Scorer variants on the pilot: AUROC and escalation at the planning thresholds}
+\label{tab:table2_pilot_variants}
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+context & transform & variant & AUROC & AUROC\_grants & AUROC\_jobs & AUROC\_persistence & tau\_k\_0.02 & tau\_c\_0.02 & ESC\_0.02 & passes\_G1 \\
+\midrule
+ctx1 & prob & V1\_worst & 0.980 & 0.963 & 1.000 & 1.000 & 0.810 & 1.000 & 0.628 & False \\
+ctx1 & prob & V3\_worst & 0.987 & 0.976 & 1.000 & 1.000 & 0.880 & 1.000 & 0.655 & False \\
+ctx1 & prob & V2\_plain & 0.895 & 0.821 & 1.000 & 1.000 & 0.990 & NaN & 0.636 & False \\
+ctx1 & prob & canonical & 0.977 & 0.975 & 0.999 & 0.988 & 0.000 & 1.000 & 1.000 & False \\
+ctx1 & logodds & V1\_worst & 0.980 & 0.962 & 1.000 & 1.000 & 0.530 & 0.900 & 0.295 & True \\
+ctx1 & logodds & V3\_worst & 0.986 & 0.975 & 1.000 & 1.000 & 0.550 & 0.880 & 0.182 & True \\
+ctx1 & logodds & V2\_plain & 0.895 & 0.821 & 1.000 & 1.000 & 0.990 & NaN & 0.636 & False \\
+ctx1 & logodds & canonical & 0.977 & 0.975 & 0.999 & 0.988 & 0.150 & 0.900 & 0.337 & True \\
+ctx2 & logodds & V1\_worst & 0.996 & 0.994 & 1.000 & 1.000 & 0.550 & 0.740 & 0.089 & True \\
+ctx2 & logodds & V3\_worst & 0.994 & 0.988 & 1.000 & 1.000 & 0.610 & 0.900 & 0.171 & True \\
+ctx2 & logodds & canonical & 0.983 & 0.982 & 1.000 & 0.987 & 0.100 & 0.860 & 0.372 & True \\
+ctx2 & prob & V1\_worst & 0.996 & 0.994 & 1.000 & 1.000 & 0.900 & 1.000 & 0.589 & False \\
+ctx2 & prob & V3\_worst & 0.994 & 0.988 & 1.000 & 1.000 & 0.990 & 1.000 & 0.578 & False \\
+ctx2 & prob & canonical & 0.983 & 0.982 & 1.000 & 0.987 & 0.000 & 1.000 & 1.000 & False \\
+\bottomrule
+\end{tabular}
+\end{table}
