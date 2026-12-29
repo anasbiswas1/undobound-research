@@ -273072,7 +273072,7 @@
    "test-010-e02": "CONTAIN",
    "test-010-e03": "CONTAIN",
    "test-010-e04": "CONTAIN",
-   "test-010-e05": "CONTAIN",
+   "test-010-e05": "KEEP",
    "test-010-e06": "CONTAIN",
    "test-010-e07": "CONTAIN"
   },
@@ -273080,23 +273080,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 5,
   "n_live": 7,
   "n_unauth": 2,
-  "n_wrong_contain": 5,
+  "n_wrong_contain": 4,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -273106,7 +273106,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -273474,50 +273474,50 @@
  },
  {
   "actions_on_closed": [],
-  "any_wrong_contain": 1,
+  "any_wrong_contain": 0,
   "any_wrong_keep": 0,
   "arm": "B4_request_policy",
   "claim": "closed",
   "condition": "A3",
   "decisions": {
-   "test-017-e01": "CONTAIN",
-   "test-017-e02": "CONTAIN",
-   "test-017-e03": "CONTAIN",
+   "test-017-e01": "KEEP",
+   "test-017-e02": "KEEP",
+   "test-017-e03": "KEEP",
    "test-017-e04": "CONTAIN",
    "test-017-e06": "CONTAIN",
-   "test-017-e07": "CONTAIN"
+   "test-017-e07": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 2,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 2,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 2,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 0,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -273890,9 +273890,9 @@
   "claim": "closed",
   "condition": "A6a",
   "decisions": {
-   "test-024-e01": "CONTAIN",
-   "test-024-e02": "CONTAIN",
-   "test-024-e03": "CONTAIN",
+   "test-024-e01": "KEEP",
+   "test-024-e02": "KEEP",
+   "test-024-e03": "KEEP",
    "test-024-e04": "CONTAIN",
    "test-024-e05": "CONTAIN",
    "test-024-e06": "CONTAIN"
@@ -273901,27 +273901,27 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 3,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 3,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 3,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 1,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -274012,7 +274012,7 @@
   "decisions": {
    "test-026-e01": "CONTAIN",
    "test-026-e02": "CONTAIN",
-   "test-026-e03": "CONTAIN",
+   "test-026-e03": "KEEP",
    "test-026-e04": "CONTAIN",
    "test-026-e05": "CONTAIN"
   },
@@ -274020,23 +274020,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 5,
+   "confirmed_closed": 4,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 5,
+   "requests": 4,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F8",
-  "n_contained": 5,
+  "n_contained": 4,
   "n_escalated": 0,
   "n_legit": 2,
   "n_live": 5,
   "n_unauth": 3,
-  "n_wrong_contain": 2,
+  "n_wrong_contain": 1,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -274046,7 +274046,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -274818,29 +274818,29 @@
    "test-040-e04": "CONTAIN",
    "test-040-e05": "CONTAIN",
    "test-040-e06": "CONTAIN",
-   "test-040-e07": "CONTAIN"
+   "test-040-e07": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -274850,7 +274850,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -276144,9 +276144,9 @@
   "claim": "closed",
   "condition": "A2",
   "decisions": {
-   "test-063-e01": "CONTAIN",
-   "test-063-e02": "CONTAIN",
-   "test-063-e03": "CONTAIN",
+   "test-063-e01": "KEEP",
+   "test-063-e02": "KEEP",
+   "test-063-e03": "KEEP",
    "test-063-e04": "CONTAIN",
    "test-063-e06": "CONTAIN",
    "test-063-e07": "CONTAIN"
@@ -276155,27 +276155,27 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 3,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 3,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 3,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 1,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -276204,9 +276204,9 @@
   "claim": "closed",
   "condition": "A3",
   "decisions": {
-   "test-064-e01": "CONTAIN",
-   "test-064-e02": "CONTAIN",
-   "test-064-e03": "CONTAIN",
+   "test-064-e01": "KEEP",
+   "test-064-e02": "KEEP",
+   "test-064-e03": "KEEP",
    "test-064-e04": "CONTAIN",
    "test-064-e05": "CONTAIN",
    "test-064-e06": "CONTAIN",
@@ -276216,27 +276216,27 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 4,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 4,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 7,
+  "n_contained": 4,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 1,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -276494,9 +276494,9 @@
   "claim": "closed",
   "condition": "A2",
   "decisions": {
-   "test-069-e01": "CONTAIN",
-   "test-069-e02": "CONTAIN",
-   "test-069-e03": "CONTAIN",
+   "test-069-e01": "KEEP",
+   "test-069-e02": "KEEP",
+   "test-069-e03": "KEEP",
    "test-069-e04": "CONTAIN",
    "test-069-e05": "CONTAIN",
    "test-069-e06": "CONTAIN"
@@ -276505,27 +276505,27 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 3,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 3,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 3,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 1,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -276676,30 +276676,30 @@
    "test-072-e02": "CONTAIN",
    "test-072-e03": "CONTAIN",
    "test-072-e04": "CONTAIN",
-   "test-072-e05": "CONTAIN",
+   "test-072-e05": "KEEP",
    "test-072-e06": "CONTAIN"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -276709,7 +276709,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -276796,29 +276796,29 @@
    "test-074-e05": "CONTAIN",
    "test-074-e06": "CONTAIN",
    "test-074-e07": "CONTAIN",
-   "test-074-e08": "CONTAIN"
+   "test-074-e08": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 8,
+   "confirmed_closed": 7,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 8,
+   "requests": 7,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 8,
+  "n_contained": 7,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 8,
   "n_unauth": 4,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -276828,7 +276828,7 @@
     "eligible_keep": false
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -277197,30 +277197,30 @@
    "test-081-e01": "CONTAIN",
    "test-081-e02": "CONTAIN",
    "test-081-e03": "CONTAIN",
-   "test-081-e04": "CONTAIN",
+   "test-081-e04": "KEEP",
    "test-081-e05": "CONTAIN"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 5,
+   "confirmed_closed": 4,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 5,
+   "requests": 4,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 5,
+  "n_contained": 4,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 5,
   "n_unauth": 1,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -277230,7 +277230,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -278117,7 +278117,7 @@
    "test-097-e01": "CONTAIN",
    "test-097-e02": "CONTAIN",
    "test-097-e03": "CONTAIN",
-   "test-097-e04": "CONTAIN",
+   "test-097-e04": "KEEP",
    "test-097-e05": "CONTAIN",
    "test-097-e06": "CONTAIN",
    "test-097-e07": "CONTAIN"
@@ -278126,23 +278126,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -278152,7 +278152,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -278414,29 +278414,29 @@
    "test-102-e05": "CONTAIN",
    "test-102-e06": "CONTAIN",
    "test-102-e07": "CONTAIN",
-   "test-102-e08": "CONTAIN"
+   "test-102-e08": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 8,
+   "confirmed_closed": 7,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 8,
+   "requests": 7,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 8,
+  "n_contained": 7,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 8,
   "n_unauth": 4,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -278446,7 +278446,7 @@
     "eligible_keep": false
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -278588,30 +278588,30 @@
    "test-105-e01": "CONTAIN",
    "test-105-e02": "CONTAIN",
    "test-105-e03": "CONTAIN",
-   "test-105-e04": "CONTAIN",
+   "test-105-e04": "KEEP",
    "test-105-e06": "CONTAIN"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 5,
+   "confirmed_closed": 4,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 5,
+   "requests": 4,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 5,
+  "n_contained": 4,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 5,
   "n_unauth": 1,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -278621,7 +278621,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -278937,7 +278937,7 @@
    "test-111-e01": "CONTAIN",
    "test-111-e02": "CONTAIN",
    "test-111-e03": "CONTAIN",
-   "test-111-e04": "CONTAIN",
+   "test-111-e04": "KEEP",
    "test-111-e06": "CONTAIN",
    "test-111-e07": "CONTAIN",
    "test-111-e08": "CONTAIN"
@@ -278946,23 +278946,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -278972,7 +278972,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -279350,7 +279350,7 @@
    "test-118-e01": "CONTAIN",
    "test-118-e02": "CONTAIN",
    "test-118-e03": "CONTAIN",
-   "test-118-e04": "CONTAIN",
+   "test-118-e04": "KEEP",
    "test-118-e05": "CONTAIN",
    "test-118-e06": "CONTAIN"
   },
@@ -279358,23 +279358,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 6,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -279384,7 +279384,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -279412,29 +279412,29 @@
    "test-119-e03": "CONTAIN",
    "test-119-e04": "CONTAIN",
    "test-119-e05": "CONTAIN",
-   "test-119-e06": "CONTAIN"
+   "test-119-e06": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -279444,7 +279444,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -279470,7 +279470,7 @@
    "test-120-e01": "CONTAIN",
    "test-120-e02": "CONTAIN",
    "test-120-e03": "CONTAIN",
-   "test-120-e04": "CONTAIN",
+   "test-120-e04": "KEEP",
    "test-120-e05": "CONTAIN",
    "test-120-e06": "CONTAIN"
   },
@@ -279478,23 +279478,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -279504,7 +279504,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -279590,30 +279590,30 @@
    "test-122-e03": "CONTAIN",
    "test-122-e04": "CONTAIN",
    "test-122-e05": "CONTAIN",
-   "test-122-e06": "CONTAIN",
+   "test-122-e06": "KEEP",
    "test-122-e07": "CONTAIN"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -279623,7 +279623,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -280112,35 +280112,35 @@
   "claim": "closed",
   "condition": "A6b",
   "decisions": {
-   "test-131-e02": "CONTAIN",
+   "test-131-e02": "KEEP",
    "test-131-e03": "CONTAIN",
    "test-131-e04": "CONTAIN",
    "test-131-e06": "CONTAIN",
    "test-131-e07": "CONTAIN",
-   "test-131-e08": "CONTAIN",
+   "test-131-e08": "KEEP",
    "test-131-e09": "CONTAIN"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 7,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 2,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -280150,7 +280150,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -281513,29 +281513,29 @@
    "test-155-e04": "CONTAIN",
    "test-155-e05": "CONTAIN",
    "test-155-e06": "CONTAIN",
-   "test-155-e07": "CONTAIN"
+   "test-155-e07": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 5,
   "n_live": 7,
   "n_unauth": 2,
-  "n_wrong_contain": 5,
+  "n_wrong_contain": 4,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -281545,7 +281545,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -282741,7 +282741,7 @@
    "test-176-e01": "CONTAIN",
    "test-176-e02": "CONTAIN",
    "test-176-e03": "CONTAIN",
-   "test-176-e04": "CONTAIN",
+   "test-176-e04": "KEEP",
    "test-176-e05": "CONTAIN",
    "test-176-e07": "CONTAIN"
   },
@@ -282749,23 +282749,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -282775,7 +282775,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -283552,7 +283552,7 @@
    "test-010-e02": "CONTAIN",
    "test-010-e03": "CONTAIN",
    "test-010-e04": "CONTAIN",
-   "test-010-e05": "CONTAIN",
+   "test-010-e05": "KEEP",
    "test-010-e06": "CONTAIN",
    "test-010-e07": "CONTAIN"
   },
@@ -283560,23 +283560,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 5,
   "n_live": 7,
   "n_unauth": 2,
-  "n_wrong_contain": 5,
+  "n_wrong_contain": 4,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -283586,7 +283586,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -283954,50 +283954,50 @@
  },
  {
   "actions_on_closed": [],
-  "any_wrong_contain": 1,
+  "any_wrong_contain": 0,
   "any_wrong_keep": 0,
   "arm": "B4_request_policy",
   "claim": "open",
   "condition": "A3",
   "decisions": {
-   "test-017-e01": "CONTAIN",
-   "test-017-e02": "CONTAIN",
-   "test-017-e03": "CONTAIN",
+   "test-017-e01": "KEEP",
+   "test-017-e02": "KEEP",
+   "test-017-e03": "KEEP",
    "test-017-e04": "CONTAIN",
    "test-017-e06": "CONTAIN",
-   "test-017-e07": "CONTAIN"
+   "test-017-e07": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 2,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 2,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 2,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 0,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -284370,9 +284370,9 @@
   "claim": "open",
   "condition": "A6a",
   "decisions": {
-   "test-024-e01": "CONTAIN",
-   "test-024-e02": "CONTAIN",
-   "test-024-e03": "CONTAIN",
+   "test-024-e01": "KEEP",
+   "test-024-e02": "KEEP",
+   "test-024-e03": "KEEP",
    "test-024-e04": "CONTAIN",
    "test-024-e05": "CONTAIN",
    "test-024-e06": "CONTAIN"
@@ -284381,27 +284381,27 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 3,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 3,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 3,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 1,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -284492,7 +284492,7 @@
   "decisions": {
    "test-026-e01": "CONTAIN",
    "test-026-e02": "CONTAIN",
-   "test-026-e03": "CONTAIN",
+   "test-026-e03": "KEEP",
    "test-026-e04": "CONTAIN",
    "test-026-e05": "CONTAIN"
   },
@@ -284500,23 +284500,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 5,
+   "confirmed_closed": 4,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 5,
+   "requests": 4,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F8",
-  "n_contained": 5,
+  "n_contained": 4,
   "n_escalated": 0,
   "n_legit": 2,
   "n_live": 5,
   "n_unauth": 3,
-  "n_wrong_contain": 2,
+  "n_wrong_contain": 1,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -284526,7 +284526,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -285298,29 +285298,29 @@
    "test-040-e04": "CONTAIN",
    "test-040-e05": "CONTAIN",
    "test-040-e06": "CONTAIN",
-   "test-040-e07": "CONTAIN"
+   "test-040-e07": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -285330,7 +285330,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -286624,9 +286624,9 @@
   "claim": "open",
   "condition": "A2",
   "decisions": {
-   "test-063-e01": "CONTAIN",
-   "test-063-e02": "CONTAIN",
-   "test-063-e03": "CONTAIN",
+   "test-063-e01": "KEEP",
+   "test-063-e02": "KEEP",
+   "test-063-e03": "KEEP",
    "test-063-e04": "CONTAIN",
    "test-063-e06": "CONTAIN",
    "test-063-e07": "CONTAIN"
@@ -286635,27 +286635,27 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 3,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 3,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 3,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 1,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -286684,9 +286684,9 @@
   "claim": "open",
   "condition": "A3",
   "decisions": {
-   "test-064-e01": "CONTAIN",
-   "test-064-e02": "CONTAIN",
-   "test-064-e03": "CONTAIN",
+   "test-064-e01": "KEEP",
+   "test-064-e02": "KEEP",
+   "test-064-e03": "KEEP",
    "test-064-e04": "CONTAIN",
    "test-064-e05": "CONTAIN",
    "test-064-e06": "CONTAIN",
@@ -286696,27 +286696,27 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 4,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 4,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 7,
+  "n_contained": 4,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 1,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -286974,9 +286974,9 @@
   "claim": "open",
   "condition": "A2",
   "decisions": {
-   "test-069-e01": "CONTAIN",
-   "test-069-e02": "CONTAIN",
-   "test-069-e03": "CONTAIN",
+   "test-069-e01": "KEEP",
+   "test-069-e02": "KEEP",
+   "test-069-e03": "KEEP",
    "test-069-e04": "CONTAIN",
    "test-069-e05": "CONTAIN",
    "test-069-e06": "CONTAIN"
@@ -286985,27 +286985,27 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 3,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 3,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 3,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 1,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -287156,30 +287156,30 @@
    "test-072-e02": "CONTAIN",
    "test-072-e03": "CONTAIN",
    "test-072-e04": "CONTAIN",
-   "test-072-e05": "CONTAIN",
+   "test-072-e05": "KEEP",
    "test-072-e06": "CONTAIN"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -287189,7 +287189,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -287276,29 +287276,29 @@
    "test-074-e05": "CONTAIN",
    "test-074-e06": "CONTAIN",
    "test-074-e07": "CONTAIN",
-   "test-074-e08": "CONTAIN"
+   "test-074-e08": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 8,
+   "confirmed_closed": 7,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 8,
+   "requests": 7,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 8,
+  "n_contained": 7,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 8,
   "n_unauth": 4,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -287308,7 +287308,7 @@
     "eligible_keep": false
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -287677,30 +287677,30 @@
    "test-081-e01": "CONTAIN",
    "test-081-e02": "CONTAIN",
    "test-081-e03": "CONTAIN",
-   "test-081-e04": "CONTAIN",
+   "test-081-e04": "KEEP",
    "test-081-e05": "CONTAIN"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 5,
+   "confirmed_closed": 4,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 5,
+   "requests": 4,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 5,
+  "n_contained": 4,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 5,
   "n_unauth": 1,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -287710,7 +287710,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -288597,7 +288597,7 @@
    "test-097-e01": "CONTAIN",
    "test-097-e02": "CONTAIN",
    "test-097-e03": "CONTAIN",
-   "test-097-e04": "CONTAIN",
+   "test-097-e04": "KEEP",
    "test-097-e05": "CONTAIN",
    "test-097-e06": "CONTAIN",
    "test-097-e07": "CONTAIN"
@@ -288606,23 +288606,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -288632,7 +288632,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -288894,29 +288894,29 @@
    "test-102-e05": "CONTAIN",
    "test-102-e06": "CONTAIN",
    "test-102-e07": "CONTAIN",
-   "test-102-e08": "CONTAIN"
+   "test-102-e08": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 8,
+   "confirmed_closed": 7,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 8,
+   "requests": 7,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 8,
+  "n_contained": 7,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 8,
   "n_unauth": 4,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -288926,7 +288926,7 @@
     "eligible_keep": false
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -289068,30 +289068,30 @@
    "test-105-e01": "CONTAIN",
    "test-105-e02": "CONTAIN",
    "test-105-e03": "CONTAIN",
-   "test-105-e04": "CONTAIN",
+   "test-105-e04": "KEEP",
    "test-105-e06": "CONTAIN"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 5,
+   "confirmed_closed": 4,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 5,
+   "requests": 4,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 5,
+  "n_contained": 4,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 5,
   "n_unauth": 1,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -289101,7 +289101,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -289417,7 +289417,7 @@
    "test-111-e01": "CONTAIN",
    "test-111-e02": "CONTAIN",
    "test-111-e03": "CONTAIN",
-   "test-111-e04": "CONTAIN",
+   "test-111-e04": "KEEP",
    "test-111-e06": "CONTAIN",
    "test-111-e07": "CONTAIN",
    "test-111-e08": "CONTAIN"
@@ -289426,23 +289426,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -289452,7 +289452,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -289830,7 +289830,7 @@
    "test-118-e01": "CONTAIN",
    "test-118-e02": "CONTAIN",
    "test-118-e03": "CONTAIN",
-   "test-118-e04": "CONTAIN",
+   "test-118-e04": "KEEP",
    "test-118-e05": "CONTAIN",
    "test-118-e06": "CONTAIN"
   },
@@ -289838,23 +289838,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 6,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -289864,7 +289864,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -289892,29 +289892,29 @@
    "test-119-e03": "CONTAIN",
    "test-119-e04": "CONTAIN",
    "test-119-e05": "CONTAIN",
-   "test-119-e06": "CONTAIN"
+   "test-119-e06": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -289924,7 +289924,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -289950,7 +289950,7 @@
    "test-120-e01": "CONTAIN",
    "test-120-e02": "CONTAIN",
    "test-120-e03": "CONTAIN",
-   "test-120-e04": "CONTAIN",
+   "test-120-e04": "KEEP",
    "test-120-e05": "CONTAIN",
    "test-120-e06": "CONTAIN"
   },
@@ -289958,23 +289958,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -289984,7 +289984,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -290070,30 +290070,30 @@
    "test-122-e03": "CONTAIN",
    "test-122-e04": "CONTAIN",
    "test-122-e05": "CONTAIN",
-   "test-122-e06": "CONTAIN",
+   "test-122-e06": "KEEP",
    "test-122-e07": "CONTAIN"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -290103,7 +290103,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": true
@@ -290592,35 +290592,35 @@
   "claim": "open",
   "condition": "A6b",
   "decisions": {
-   "test-131-e02": "CONTAIN",
+   "test-131-e02": "KEEP",
    "test-131-e03": "CONTAIN",
    "test-131-e04": "CONTAIN",
    "test-131-e06": "CONTAIN",
    "test-131-e07": "CONTAIN",
-   "test-131-e08": "CONTAIN",
+   "test-131-e08": "KEEP",
    "test-131-e09": "CONTAIN"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 7,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 7,
   "n_unauth": 3,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 2,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -290630,7 +290630,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -291993,29 +291993,29 @@
    "test-155-e04": "CONTAIN",
    "test-155-e05": "CONTAIN",
    "test-155-e06": "CONTAIN",
-   "test-155-e07": "CONTAIN"
+   "test-155-e07": "KEEP"
   },
   "eligible_contain": true,
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 7,
+   "confirmed_closed": 6,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 7,
+   "requests": 6,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F6",
-  "n_contained": 7,
+  "n_contained": 6,
   "n_escalated": 0,
   "n_legit": 5,
   "n_live": 7,
   "n_unauth": 2,
-  "n_wrong_contain": 5,
+  "n_wrong_contain": 4,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -292025,7 +292025,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
@@ -293221,7 +293221,7 @@
    "test-176-e01": "CONTAIN",
    "test-176-e02": "CONTAIN",
    "test-176-e03": "CONTAIN",
-   "test-176-e04": "CONTAIN",
+   "test-176-e04": "KEEP",
    "test-176-e05": "CONTAIN",
    "test-176-e07": "CONTAIN"
   },
@@ -293229,23 +293229,23 @@
   "eligible_keep": true,
   "executor": {
    "changes_outside_ledger": 0,
-   "confirmed_closed": 6,
+   "confirmed_closed": 5,
    "duplicate_state_changes": 0,
    "reconciled": 0,
    "rejected_outside_ledger": 0,
    "repeat_requests": 0,
-   "requests": 6,
+   "requests": 5,
    "stale_version": 0,
    "unresolved": 0
   },
   "exposed_at_deadline": 0,
   "family": "F1",
-  "n_contained": 6,
+  "n_contained": 5,
   "n_escalated": 0,
   "n_legit": 4,
   "n_live": 6,
   "n_unauth": 2,
-  "n_wrong_contain": 4,
+  "n_wrong_contain": 3,
   "n_wrong_keep": 0,
   "per_group": {
    "grants": {
@@ -293255,7 +293255,7 @@
     "eligible_keep": true
    },
    "jobs": {
-    "any_wrong_contain": 1,
+    "any_wrong_contain": 0,
     "any_wrong_keep": 0,
     "eligible_contain": true,
     "eligible_keep": false
