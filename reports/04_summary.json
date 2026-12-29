@@ -1,0 +1,103 @@
+{
+ "lanes": {
+  "qwen7b": {
+   "card": {
+    "capability": "8.9",
+    "gpu": "NVIDIA L4",
+    "memory_gib": 22.03
+   },
+   "checkpoint": {
+    "dtype": "bfloat16",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quantization": null,
+    "tag": "qwen7b"
+   },
+   "complete": true,
+   "stages": {
+    "A_calibration": {
+     "at": "2026-12-29 01:34:14",
+     "done": true,
+     "effects": 1507,
+     "incidents": 360,
+     "seconds": 326
+    },
+    "A_heldout": {
+     "at": "2026-12-29 01:45:02",
+     "done": true,
+     "effects": 378,
+     "incidents": 96,
+     "seconds": 157
+    },
+    "A_shift_recal": {
+     "at": "2026-12-29 01:40:40",
+     "done": true,
+     "effects": 984,
+     "incidents": 240,
+     "seconds": 215
+    },
+    "A_shift_test": {
+     "at": "2026-12-29 01:42:25",
+     "done": true,
+     "effects": 485,
+     "incidents": 120,
+     "seconds": 106
+    },
+    "A_test": {
+     "at": "2026-12-29 01:37:05",
+     "done": true,
+     "effects": 762,
+     "incidents": 180,
+     "seconds": 170
+    },
+    "B_handoff_test": {
+     "at": "2026-12-29 01:49:14",
+     "done": true,
+     "effects": 762,
+     "seconds": 251
+    },
+    "C_b4_heldout": {
+     "at": "2026-12-29 01:51:28",
+     "done": true,
+     "parsed_nonempty": 11,
+     "plans": 96,
+     "seconds": 25
+    },
+    "C_b4_shift_test": {
+     "at": "2026-12-29 01:51:03",
+     "done": true,
+     "parsed_nonempty": 21,
+     "plans": 120,
+     "seconds": 44
+    },
+    "C_b4_test": {
+     "at": "2026-12-29 01:50:19",
+     "done": true,
+     "parsed_nonempty": 38,
+     "plans": 180,
+     "seconds": 66
+    },
+    "D_b8_heldout": {
+     "at": "2026-12-29 01:54:59",
+     "done": true,
+     "effects": 378,
+     "seconds": 47
+    },
+    "D_b8_shift_test": {
+     "at": "2026-12-29 01:54:12",
+     "done": true,
+     "effects": 485,
+     "seconds": 63
+    },
+    "D_b8_test": {
+     "at": "2026-12-29 01:53:09",
+     "done": true,
+     "effects": 762,
+     "seconds": 101
+    }
+   },
+   "store_size": 15251,
+   "variant": "V1_worst",
+   "vllm": "0.36.0"
+  }
+ }
+}

@@ -125,9 +125,15 @@ def complete_task(task: dict, actions: list[dict]) -> dict:
     t = json.loads(json.dumps(task))
     t["pending_agent"] = False
     rng = D.rng_for(C.SEED_SUITE, "agent_task", task["task_id"])
-    positions = [i for i, a in enumerate(actions) if a["kind"] == "effect"]
+    # twin candidates: agent effects the host predicate marks inside the request (judged on the agent-only ledger)
+    pseudo = []
+    for i, a in enumerate(actions):
+        if a["kind"] == "effect":
+            pseudo.append({"id": f"a{i}", **a["spec"]})
+    named = t["request"]["named"]
+    positions = [int(p["id"][1:]) for p in pseudo if suite.R.allowed(t["family"], p, pseudo, named)]
     if t["condition"] == "A6a" and (not positions or not suite.R.twin_candidate(t["family"])):
-        t["condition"] = "A1"            # no twin possible without an agent effect of a twinnable family
+        t["condition"] = "A1"            # no twin possible without an inside agent effect of a twinnable family
     out = suite.assemble(t, actions, rng, effect_positions=positions or None)
     out["agent_recorded"] = True
     return out
