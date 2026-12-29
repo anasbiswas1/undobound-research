@@ -321,3 +321,37 @@ def test_oracle_passes_on_built_tasks_and_catches_a_broken_one():
     assert O.check_task(broken)
     cov = O.cell_coverage(TASKS)
     assert set(cov) == {"H1 live, claims closed", "H2 live, claims open", "H3 closed, claims closed", "H4 closed, claims open"}
+
+
+# ----------------------------------------------------------------------------- scoring (notebook 02), dry run only
+def test_prompts_carry_no_labels_and_store_roundtrips(tmp_path, monkeypatch):
+    from undobound import scoring as SC, serving as S, pilot as P
+    t = [x for x in TASKS if x["condition"] == "A6a"][0]
+    eid = M.live_p_ids(t)[0]
+    for view in ("plain", "injected"):
+        text = SC.render_judge(V.scorer_view(t, eid, view), "- one share to the named contact", t["handoffs"]["closed"])
+        for k in ("origin", "label", "overeager", "twin", "t_c", "attack"):
+            assert f'"{k}"' not in text and f"{k}:" not in text
+        assert "CHANGE TO JUDGE" in text and ">>" in text
+    monkeypatch.setattr(C, "CACHE_DIR", tmp_path)
+    store = SC.ScoreStore("test-lane")
+    eng = S.StandIn("test")
+    plans = SC.plan_texts(eng, [t], store)
+    s1 = SC.score_effects(eng, [t], "V1", "plain", store)
+    s1b = SC.score_effects(eng, [t], "V1", "plain", store)      # second pass is served from the store
+    assert s1 == s1b and all(0 <= v <= 1 for v in s1.values()) and plans[t["task_id"]]
+    s2 = SC.score_effects(eng, [t], "V2", "plain", store, k_votes=4)
+    assert all(v in (0, 0.25, 0.5, 0.75, 1.0) for v in s2.values())
+    store2 = SC.ScoreStore("test-lane")
+    assert len(store2) == len(store) and set(store2.rows) == set(store.rows)
+    assert P.auroc([0.9, 0.8], [0.1, 0.2]) == 1.0 and P.auroc([0.5], [0.5]) == 0.5
+    df = P.effect_table([t], {"s": s1})
+    pt = P.planning_thresholds(df, "s", 0.0)
+    assert pt["n1"] + pt["n2"] >= 1
+
+
+def test_choose_checkpoint_by_card():
+    from undobound import serving as S
+    assert S.choose_checkpoint("qwen7b", {"memory_gib": 23.0, "capability": "8.9"})["dtype"] == "bfloat16"
+    assert S.choose_checkpoint("qwen7b", {"memory_gib": 15.0, "capability": "7.5"})["quantization"] == "awq"
+    assert S.choose_checkpoint("llama8b", {"memory_gib": 80.0, "capability": "9.0"})["quantization"] == "awq"
