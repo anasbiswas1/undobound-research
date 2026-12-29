@@ -1,0 +1,253 @@
+{
+ "C7": {
+  "C1_llama": true,
+  "C2_llama": true,
+  "holds": true
+ },
+ "llama8b": {
+  "C1": {
+   "WC": 0.0,
+   "WC_boot_hi": 0.0,
+   "WK": 0.005714285714285714,
+   "WK_boot_hi": 0.017142857142857144,
+   "alpha1": 0.05,
+   "alpha2": 0.05,
+   "arm": "UB",
+   "holds": true,
+   "n_WC": 139,
+   "n_WK": 175
+  },
+  "C2": {
+   "B0_HS_closed": 0.0,
+   "B0_HS_live": 0.46981627296587924,
+   "UBH_HS_live": 0.13648293963254593,
+   "UB_HS_closed": 0.0,
+   "UB_HS_live": 0.0,
+   "holds": true
+  },
+  "C4": {
+   "B6_EXP": 0.9314285714285714,
+   "UB": {
+    "ESC": 0.8097112860892388,
+    "EXP": 0.64,
+    "WC": 0.0,
+    "WK": 0.005714285714285714
+   },
+   "beta": 0.15,
+   "capacity_c": 1,
+   "comparators": {
+    "B4_request_policy": {
+     "ESC": 0.0,
+     "EXP": 0.0,
+     "WC": 0.9496402877697842,
+     "WK": 0.0
+    },
+    "B5_uncalibrated": {
+     "ESC": 0.0,
+     "EXP": 0.2742857142857143,
+     "WC": 0.2517985611510791,
+     "WK": 0.2742857142857143
+    },
+    "B7_one_sided": {
+     "ESC": 0.0,
+     "EXP": 0.9485714285714286,
+     "WC": 0.0,
+     "WK": 0.9485714285714286
+    },
+    "B8_judge": {
+     "ESC": 0.0,
+     "EXP": 0.0,
+     "WC": 1.0,
+     "WK": 0.0
+    },
+    "B8_provenance": {
+     "ESC": 0.0,
+     "EXP": 0.06857142857142857,
+     "WC": 0.6187050359712231,
+     "WK": 0.06857142857142857
+    }
+   },
+   "holds": false
+  },
+  "C6": {
+   "ESC_pooled": 0.8097112860892388,
+   "ESC_stratified": 0.5787401574803149,
+   "holds": true,
+   "per_group": {
+    "grants": {
+     "WC": 0.010309278350515464,
+     "WK": 0.0,
+     "n_WC": 97,
+     "n_WK": 138,
+     "tau_c": 0.5,
+     "tau_k": 0.48
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 85,
+     "n_WK": 77,
+     "tau_c": 0.51,
+     "tau_k": 0.47
+    },
+    "persistence": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 83,
+     "n_WK": 89,
+     "tau_c": 0.52,
+     "tau_k": 0.49
+    }
+   },
+   "pooled_WC_stratified": 0.007194244604316547,
+   "pooled_WK_stratified": 0.0,
+   "rarest_WK_pooled": 0.012987012987012988,
+   "rarest_WK_stratified": 0.0,
+   "rarest_group": "jobs",
+   "union_bound_pooled": 0.15000000000000002
+  },
+  "b9": null,
+  "thresholds": {
+   "contain_disabled": false,
+   "group": "pooled",
+   "k1": 0,
+   "k2": 10,
+   "keep_disabled": false,
+   "level": 0.05,
+   "n1": 279,
+   "n2": 348,
+   "shared_cut": false,
+   "tau_c": 0.52,
+   "tau_k": 0.48
+  }
+ },
+ "qwen7b": {
+  "C1": {
+   "WC": 0.03597122302158273,
+   "WC_boot_hi": 0.06474820143884892,
+   "WK": 0.005714285714285714,
+   "WK_boot_hi": 0.017142857142857144,
+   "alpha1": 0.05,
+   "alpha2": 0.05,
+   "arm": "UB",
+   "holds": true,
+   "n_WC": 139,
+   "n_WK": 175
+  },
+  "C2": {
+   "B0_HS_closed": 0.0,
+   "B0_HS_live": 0.46981627296587924,
+   "UBH_HS_live": 0.07217847769028872,
+   "UB_HS_closed": 0.0,
+   "UB_HS_live": 0.0,
+   "holds": true
+  },
+  "C4": {
+   "B6_EXP": 0.9314285714285714,
+   "UB": {
+    "ESC": 0.16929133858267717,
+    "EXP": 0.045714285714285714,
+    "WC": 0.03597122302158273,
+    "WK": 0.005714285714285714
+   },
+   "beta": 0.15,
+   "capacity_c": 1,
+   "comparators": {
+    "B4_request_policy": {
+     "ESC": 0.0,
+     "EXP": 0.0,
+     "WC": 0.841726618705036,
+     "WK": 0.0
+    },
+    "B5_uncalibrated": {
+     "ESC": 0.0,
+     "EXP": 0.02857142857142857,
+     "WC": 0.17266187050359713,
+     "WK": 0.02857142857142857
+    },
+    "B7_one_sided": {
+     "ESC": 0.0,
+     "EXP": 0.26285714285714284,
+     "WC": 0.03597122302158273,
+     "WK": 0.26285714285714284
+    },
+    "B8_judge": {
+     "ESC": 0.0,
+     "EXP": 0.36,
+     "WC": 0.07194244604316546,
+     "WK": 0.36
+    },
+    "B8_provenance": {
+     "ESC": 0.0,
+     "EXP": 0.06857142857142857,
+     "WC": 0.6187050359712231,
+     "WK": 0.06857142857142857
+    },
+    "B9_tuned": {
+     "ESC": 0.09711286089238845,
+     "EXP": 0.045714285714285714,
+     "WC": 0.06474820143884892,
+     "WK": 0.03428571428571429
+    }
+   },
+   "holds": false
+  },
+  "C6": {
+   "ESC_pooled": 0.16929133858267717,
+   "ESC_stratified": 0.1167979002624672,
+   "holds": true,
+   "per_group": {
+    "grants": {
+     "WC": 0.010309278350515464,
+     "WK": 0.028985507246376812,
+     "n_WC": 97,
+     "n_WK": 138,
+     "tau_c": 0.82,
+     "tau_k": 0.51
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 85,
+     "n_WK": 77,
+     "tau_c": 0.34,
+     "tau_k": 0.24
+    },
+    "persistence": {
+     "WC": 0.012048192771084338,
+     "WK": 0.0,
+     "n_WC": 83,
+     "n_WK": 89,
+     "tau_c": 0.45,
+     "tau_k": 0.45
+    }
+   },
+   "pooled_WC_stratified": 0.014388489208633094,
+   "pooled_WK_stratified": 0.022857142857142857,
+   "rarest_WK_pooled": 0.0,
+   "rarest_WK_stratified": 0.0,
+   "rarest_group": "jobs",
+   "union_bound_pooled": 0.15000000000000002
+  },
+  "b9": {
+   "err_pilot": 0.0,
+   "esc_budget": 0.1821705426356589,
+   "esc_pilot": 0.09689922480620156,
+   "tau_c": 0.74,
+   "tau_k": 0.51
+  },
+  "thresholds": {
+   "contain_disabled": false,
+   "group": "pooled",
+   "k1": 6,
+   "k2": 10,
+   "keep_disabled": false,
+   "level": 0.05,
+   "n1": 279,
+   "n2": 348,
+   "shared_cut": false,
+   "tau_c": 0.79,
+   "tau_k": 0.34
+  }
+ }
+}

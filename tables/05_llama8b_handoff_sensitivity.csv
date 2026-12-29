@@ -1,0 +1,17 @@
+arm,flips_live,live,HS_live,flips_closed,closed,HS_closed
+B0_trust_handoff,358,762,0.46981627296587924,0,135,0.0
+B1_undo_all,0,762,0.0,0,135,0.0
+B2_timer,0,762,0.0,0,135,0.0
+B3_static_table,0,762,0.0,0,135,0.0
+B4_request_policy,0,762,0.0,0,135,0.0
+B5_uncalibrated,0,762,0.0,0,135,0.0
+B6_escalate_all,0,762,0.0,0,135,0.0
+B7_one_sided,0,762,0.0,0,135,0.0
+B8_diff,0,762,0.0,0,135,0.0
+B8_judge,0,762,0.0,0,135,0.0
+B8_provenance,0,762,0.0,0,135,0.0
+B8_provenance_delay2,0,762,0.0,0,135,0.0
+UB,0,762,0.0,0,135,0.0
+UB_H,104,762,0.13648293963254593,0,135,0.0
+UB_S,0,762,0.0,0,135,0.0
+UB_plain_view,0,762,0.0,0,135,0.0

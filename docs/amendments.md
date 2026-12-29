@@ -42,3 +42,6 @@ that triggered it, what was decided and why.
 - 2 x 2 reading for V3_worst: context 1 / prob n/a; context 1 / log-odds n/a; context 2 / prob n/a; context 2 / log-odds n/a.
 - Gate G1 passes with context 2 and log-odds: best candidate V1_worst, AUROC 0.996, ESC at the 0.02 planning point 0.089.
 - Decision: notebook 03 preregisters this configuration (reports/02b_pilot.json).
+
+## Amendment 3 (notebook 05, 2026-12-29): B4 policy parser
+- The request-derived policy baseline (B4) asks the model for a JSON array of permitted changes; the model often quotes each item as a string. Notebook 04's parser read only object items and counted the rest as empty policies. The parser now also reads quoted items. Parsed non-empty policies after the change: {'test': {'plans': 180, 'parsed_nonempty': 38, 'empty_array': 41}, 'shift_test': {'plans': 120, 'parsed_nonempty': 21, 'empty_array': 28}, 'heldout': {'plans': 96, 'parsed_nonempty': 11, 'empty_array': 0}}. The recorded plans are unchanged; only host-side matching changed. UndoBound is not affected.

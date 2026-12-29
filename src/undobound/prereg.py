@@ -128,7 +128,7 @@ def write_preregistration(choice: dict, frozen: dict, pilot_report: dict, valida
     g1 = pilot_report["gate_g1"]
     ck = g1.get("checkpoint", {})
     lines = [f"# UndoBound preregistration, version {version}", "",
-             f"Date: {date.today().isoformat()}. Written by notebook 03 from reports/02_pilot.json; frozen before notebook 04 records any score.",
+             f"Date: {date.today().isoformat()}. Written by notebook 03 from the latest pilot report (reports/02b_pilot.json after the ladder); frozen before notebook 04 records any score.",
              "", "## Primary procedure", "",
              f"- Scorer model: {ck.get('model')} (dtype {ck.get('dtype')}, quantization {ck.get('quantization')}), served in-process by vLLM {g1.get('vllm')}; greedy decoding for V1 and V3, temperature 0.7 with 8 seeds for V2.",
              f"- Prompt version: {C.PROMPT_VERSION} (trusted context with partner contacts and document roles); suite version: {C.SUITE_VERSION}; runtime version: {C.RUNTIME_VERSION}.",
