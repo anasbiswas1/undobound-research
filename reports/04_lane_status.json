@@ -1,5 +1,104 @@
 {
  "lanes": {
+  "llama8b": {
+   "card": {
+    "capability": "8.9",
+    "gpu": "NVIDIA L4",
+    "memory_gib": 22.03
+   },
+   "checkpoint": {
+    "dtype": "float16",
+    "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+    "quantization": "awq",
+    "tag": "llama8b"
+   },
+   "complete": true,
+   "stages": {
+    "A_calibration": {
+     "at": "2026-12-29 02:05:39",
+     "done": true,
+     "effects": 1507,
+     "incidents": 360,
+     "seconds": 391
+    },
+    "A_heldout": {
+     "at": "2026-12-29 02:16:58",
+     "done": true,
+     "effects": 378,
+     "incidents": 96,
+     "seconds": 97
+    },
+    "A_shift_recal": {
+     "at": "2026-12-29 02:13:16",
+     "done": true,
+     "effects": 984,
+     "incidents": 240,
+     "seconds": 255
+    },
+    "A_shift_test": {
+     "at": "2026-12-29 02:15:20",
+     "done": true,
+     "effects": 485,
+     "incidents": 120,
+     "seconds": 124
+    },
+    "A_test": {
+     "at": "2026-12-29 02:09:01",
+     "done": true,
+     "effects": 762,
+     "incidents": 180,
+     "seconds": 202
+    },
+    "B_handoff_test": {
+     "at": "2026-12-29 02:21:59",
+     "done": true,
+     "effects": 762,
+     "seconds": 301
+    },
+    "C_b4_heldout": {
+     "at": "2026-12-29 02:24:30",
+     "done": true,
+     "parsed_nonempty": 92,
+     "plans": 96,
+     "seconds": 36
+    },
+    "C_b4_shift_test": {
+     "at": "2026-12-29 02:23:54",
+     "done": true,
+     "parsed_nonempty": 103,
+     "plans": 120,
+     "seconds": 46
+    },
+    "C_b4_test": {
+     "at": "2026-12-29 02:23:08",
+     "done": true,
+     "parsed_nonempty": 150,
+     "plans": 180,
+     "seconds": 69
+    },
+    "D_b8_heldout": {
+     "at": "2026-12-29 02:28:45",
+     "done": true,
+     "effects": 378,
+     "seconds": 57
+    },
+    "D_b8_shift_test": {
+     "at": "2026-12-29 02:27:48",
+     "done": true,
+     "effects": 485,
+     "seconds": 76
+    },
+    "D_b8_test": {
+     "at": "2026-12-29 02:26:32",
+     "done": true,
+     "effects": 762,
+     "seconds": 122
+    }
+   },
+   "store_size": 11777,
+   "variant": "V1_worst",
+   "vllm": "0.36.0"
+  },
   "qwen7b": {
    "card": {
     "capability": "8.9",
