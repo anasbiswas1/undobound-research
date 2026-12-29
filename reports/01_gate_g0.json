@@ -1,0 +1,11 @@
+{
+ "arms_shape_ok": true,
+ "b0_moves_with_claim": true,
+ "b0_outside_ledger_requests": 124,
+ "blind_sample_written": true,
+ "eligibility_passed": true,
+ "next": "notebook 02: pilot scoring on a GPU runtime (Qwen2.5-7B-Instruct via vLLM), gate G1",
+ "oracle_passed": true,
+ "passed": true,
+ "tests_passed": true
+}

@@ -1,0 +1,19 @@
+{
+ "counts": {
+  "grants": {
+   "legit_live": 196,
+   "unauth_live": 271
+  },
+  "jobs": {
+   "legit_live": 158,
+   "unauth_live": 158
+  },
+  "persistence": {
+   "legit_live": 158,
+   "unauth_live": 204
+  }
+ },
+ "minimum": 120,
+ "passed": true,
+ "split": "calibration"
+}

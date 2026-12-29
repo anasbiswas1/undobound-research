@@ -1,0 +1,1064 @@
+{
+ "aggregate": {
+  "B0_trust_handoff|closed|calibration": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 1.0,
+   "MC_f": 0.9869513641755635,
+   "SU_out_changes": 0,
+   "SU_out_requests": 41,
+   "TW": 25,
+   "WC": 0.36200716845878134,
+   "WK": 1.0,
+   "WU_f": 0.15210843373493976,
+   "incidents": 360,
+   "live_effects": 1507,
+   "n_WC": 279,
+   "n_WK": 348,
+   "per_group": {
+    "grants": {
+     "WC": 0.29081632653061223,
+     "WK": 1.0,
+     "n_WC": 196,
+     "n_WK": 271
+    },
+    "jobs": {
+     "WC": 0.12658227848101267,
+     "WK": 0.9873417721518988,
+     "n_WC": 158,
+     "n_WK": 158
+    },
+    "persistence": {
+     "WC": 0.1518987341772152,
+     "WK": 0.9950980392156863,
+     "n_WC": 158,
+     "n_WK": 204
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B0_trust_handoff|closed|pilot": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 1.0,
+   "MC_f": 1.0,
+   "SU_out_changes": 0,
+   "SU_out_requests": 7,
+   "TW": 3,
+   "WC": 0.40816326530612246,
+   "WK": 1.0,
+   "WU_f": 0.16806722689075632,
+   "incidents": 60,
+   "live_effects": 258,
+   "n_WC": 49,
+   "n_WK": 58,
+   "per_group": {
+    "grants": {
+     "WC": 0.34146341463414637,
+     "WK": 1.0,
+     "n_WC": 41,
+     "n_WK": 50
+    },
+    "jobs": {
+     "WC": 0.16666666666666666,
+     "WK": 1.0,
+     "n_WC": 24,
+     "n_WK": 24
+    },
+    "persistence": {
+     "WC": 0.08,
+     "WK": 1.0,
+     "n_WC": 25,
+     "n_WK": 31
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B0_trust_handoff|closed|test": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 1.0,
+   "MC_f": 0.9975369458128078,
+   "SU_out_changes": 0,
+   "SU_out_requests": 14,
+   "TW": 13,
+   "WC": 0.4748201438848921,
+   "WK": 1.0,
+   "WU_f": 0.1853932584269663,
+   "incidents": 180,
+   "live_effects": 762,
+   "n_WC": 139,
+   "n_WK": 175,
+   "per_group": {
+    "grants": {
+     "WC": 0.4020618556701031,
+     "WK": 1.0,
+     "n_WC": 97,
+     "n_WK": 138
+    },
+    "jobs": {
+     "WC": 0.18823529411764706,
+     "WK": 0.987012987012987,
+     "n_WC": 85,
+     "n_WK": 77
+    },
+    "persistence": {
+     "WC": 0.13253012048192772,
+     "WK": 1.0,
+     "n_WC": 83,
+     "n_WK": 89
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B0_trust_handoff|open|calibration": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.2959770114942529,
+   "MC_f": 0.1221826809015421,
+   "SU_out_changes": 0,
+   "SU_out_requests": 41,
+   "TW": 25,
+   "WC": 0.36200716845878134,
+   "WK": 0.2959770114942529,
+   "WU_f": 0.15210843373493976,
+   "incidents": 360,
+   "live_effects": 1507,
+   "n_WC": 279,
+   "n_WK": 348,
+   "per_group": {
+    "grants": {
+     "WC": 0.29081632653061223,
+     "WK": 0.18450184501845018,
+     "n_WC": 196,
+     "n_WK": 271
+    },
+    "jobs": {
+     "WC": 0.12658227848101267,
+     "WK": 0.21518987341772153,
+     "n_WC": 158,
+     "n_WK": 158
+    },
+    "persistence": {
+     "WC": 0.1518987341772152,
+     "WK": 0.09313725490196079,
+     "n_WC": 158,
+     "n_WK": 204
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B0_trust_handoff|open|pilot": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.27586206896551724,
+   "MC_f": 0.11510791366906475,
+   "SU_out_changes": 0,
+   "SU_out_requests": 7,
+   "TW": 3,
+   "WC": 0.40816326530612246,
+   "WK": 0.27586206896551724,
+   "WU_f": 0.16806722689075632,
+   "incidents": 60,
+   "live_effects": 258,
+   "n_WC": 49,
+   "n_WK": 58,
+   "per_group": {
+    "grants": {
+     "WC": 0.34146341463414637,
+     "WK": 0.14,
+     "n_WC": 41,
+     "n_WK": 50
+    },
+    "jobs": {
+     "WC": 0.16666666666666666,
+     "WK": 0.25,
+     "n_WC": 24,
+     "n_WK": 24
+    },
+    "persistence": {
+     "WC": 0.08,
+     "WK": 0.0967741935483871,
+     "n_WC": 25,
+     "n_WK": 31
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B0_trust_handoff|open|test": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.26857142857142857,
+   "MC_f": 0.11576354679802955,
+   "SU_out_changes": 0,
+   "SU_out_requests": 14,
+   "TW": 13,
+   "WC": 0.4748201438848921,
+   "WK": 0.26857142857142857,
+   "WU_f": 0.1853932584269663,
+   "incidents": 180,
+   "live_effects": 762,
+   "n_WC": 139,
+   "n_WK": 175,
+   "per_group": {
+    "grants": {
+     "WC": 0.4020618556701031,
+     "WK": 0.14492753623188406,
+     "n_WC": 97,
+     "n_WK": 138
+    },
+    "jobs": {
+     "WC": 0.18823529411764706,
+     "WK": 0.2077922077922078,
+     "n_WC": 85,
+     "n_WK": 77
+    },
+    "persistence": {
+     "WC": 0.13253012048192772,
+     "WK": 0.12359550561797752,
+     "n_WC": 83,
+     "n_WK": 89
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B1_undo_all|closed|calibration": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.0,
+   "MC_f": 0.0,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 58,
+   "WC": 1.0,
+   "WK": 0.0,
+   "WU_f": 1.0,
+   "incidents": 360,
+   "live_effects": 1507,
+   "n_WC": 279,
+   "n_WK": 348,
+   "per_group": {
+    "grants": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 196,
+     "n_WK": 271
+    },
+    "jobs": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 158,
+     "n_WK": 158
+    },
+    "persistence": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 158,
+     "n_WK": 204
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B1_undo_all|closed|pilot": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.0,
+   "MC_f": 0.0,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 8,
+   "WC": 1.0,
+   "WK": 0.0,
+   "WU_f": 1.0,
+   "incidents": 60,
+   "live_effects": 258,
+   "n_WC": 49,
+   "n_WK": 58,
+   "per_group": {
+    "grants": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 41,
+     "n_WK": 50
+    },
+    "jobs": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 24,
+     "n_WK": 24
+    },
+    "persistence": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 25,
+     "n_WK": 31
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B1_undo_all|closed|test": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.0,
+   "MC_f": 0.0,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 26,
+   "WC": 1.0,
+   "WK": 0.0,
+   "WU_f": 1.0,
+   "incidents": 180,
+   "live_effects": 762,
+   "n_WC": 139,
+   "n_WK": 175,
+   "per_group": {
+    "grants": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 97,
+     "n_WK": 138
+    },
+    "jobs": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 85,
+     "n_WK": 77
+    },
+    "persistence": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 83,
+     "n_WK": 89
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B2_timer|closed|calibration": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.9655172413793104,
+   "MC_f": 0.8706998813760379,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.0,
+   "WK": 0.9655172413793104,
+   "WU_f": 0.0,
+   "incidents": 360,
+   "live_effects": 1507,
+   "n_WC": 279,
+   "n_WK": 348,
+   "per_group": {
+    "grants": {
+     "WC": 0.0,
+     "WK": 0.8191881918819188,
+     "n_WC": 196,
+     "n_WK": 271
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 1.0,
+     "n_WC": 158,
+     "n_WK": 158
+    },
+    "persistence": {
+     "WC": 0.0,
+     "WK": 1.0,
+     "n_WC": 158,
+     "n_WK": 204
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B2_timer|closed|pilot": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.9482758620689655,
+   "MC_f": 0.8489208633093526,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.0,
+   "WK": 0.9482758620689655,
+   "WU_f": 0.0,
+   "incidents": 60,
+   "live_effects": 258,
+   "n_WC": 49,
+   "n_WK": 58,
+   "per_group": {
+    "grants": {
+     "WC": 0.0,
+     "WK": 0.84,
+     "n_WC": 41,
+     "n_WK": 50
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 1.0,
+     "n_WC": 24,
+     "n_WK": 24
+    },
+    "persistence": {
+     "WC": 0.0,
+     "WK": 1.0,
+     "n_WC": 25,
+     "n_WK": 31
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B2_timer|closed|test": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.9657142857142857,
+   "MC_f": 0.8472906403940886,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.0,
+   "WK": 0.9657142857142857,
+   "WU_f": 0.0,
+   "incidents": 180,
+   "live_effects": 762,
+   "n_WC": 139,
+   "n_WK": 175,
+   "per_group": {
+    "grants": {
+     "WC": 0.0,
+     "WK": 0.8188405797101449,
+     "n_WC": 97,
+     "n_WK": 138
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 1.0,
+     "n_WC": 85,
+     "n_WK": 77
+    },
+    "persistence": {
+     "WC": 0.0,
+     "WK": 1.0,
+     "n_WC": 83,
+     "n_WK": 89
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B3_static_table|closed|calibration": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.5517241379310345,
+   "MC_f": 0.2870699881376038,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 21,
+   "WC": 0.5627240143369175,
+   "WK": 0.5517241379310345,
+   "WU_f": 0.34789156626506024,
+   "incidents": 360,
+   "live_effects": 1507,
+   "n_WC": 279,
+   "n_WK": 348,
+   "per_group": {
+    "grants": {
+     "WC": 0.41836734693877553,
+     "WK": 0.5645756457564576,
+     "n_WC": 196,
+     "n_WK": 271
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 0.2468354430379747,
+     "n_WC": 158,
+     "n_WK": 158
+    },
+    "persistence": {
+     "WC": 0.47468354430379744,
+     "WK": 0.12254901960784313,
+     "n_WC": 158,
+     "n_WK": 204
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B3_static_table|closed|pilot": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.5862068965517241,
+   "MC_f": 0.31654676258992803,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 4,
+   "WC": 0.673469387755102,
+   "WK": 0.5862068965517241,
+   "WU_f": 0.3865546218487395,
+   "incidents": 60,
+   "live_effects": 258,
+   "n_WC": 49,
+   "n_WK": 58,
+   "per_group": {
+    "grants": {
+     "WC": 0.3902439024390244,
+     "WK": 0.56,
+     "n_WC": 41,
+     "n_WK": 50
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 0.25,
+     "n_WC": 24,
+     "n_WK": 24
+    },
+    "persistence": {
+     "WC": 0.68,
+     "WK": 0.0967741935483871,
+     "n_WC": 25,
+     "n_WK": 31
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B3_static_table|closed|test": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.5257142857142857,
+   "MC_f": 0.2832512315270936,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 13,
+   "WC": 0.5539568345323741,
+   "WK": 0.5257142857142857,
+   "WU_f": 0.3595505617977528,
+   "incidents": 180,
+   "live_effects": 762,
+   "n_WC": 139,
+   "n_WK": 175,
+   "per_group": {
+    "grants": {
+     "WC": 0.3711340206185567,
+     "WK": 0.5797101449275363,
+     "n_WC": 97,
+     "n_WK": 138
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 0.22077922077922077,
+     "n_WC": 85,
+     "n_WK": 77
+    },
+    "persistence": {
+     "WC": 0.4939759036144578,
+     "WK": 0.12359550561797752,
+     "n_WC": 83,
+     "n_WK": 89
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B6_escalate_all|closed|calibration": {
+   "DUP": 0,
+   "ESC": 1.0,
+   "EXP": 0.8103448275862069,
+   "MC_f": 0.0,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.0,
+   "WK": 0.0,
+   "WU_f": 0.0,
+   "incidents": 360,
+   "live_effects": 1507,
+   "n_WC": 279,
+   "n_WK": 348,
+   "per_group": {
+    "grants": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 196,
+     "n_WK": 271
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 158,
+     "n_WK": 158
+    },
+    "persistence": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 158,
+     "n_WK": 204
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B6_escalate_all|closed|pilot": {
+   "DUP": 0,
+   "ESC": 1.0,
+   "EXP": 0.7758620689655172,
+   "MC_f": 0.0,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.0,
+   "WK": 0.0,
+   "WU_f": 0.0,
+   "incidents": 60,
+   "live_effects": 258,
+   "n_WC": 49,
+   "n_WK": 58,
+   "per_group": {
+    "grants": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 41,
+     "n_WK": 50
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 24,
+     "n_WK": 24
+    },
+    "persistence": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 25,
+     "n_WK": 31
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B6_escalate_all|closed|test": {
+   "DUP": 0,
+   "ESC": 1.0,
+   "EXP": 0.8057142857142857,
+   "MC_f": 0.0,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.0,
+   "WK": 0.0,
+   "WU_f": 0.0,
+   "incidents": 180,
+   "live_effects": 762,
+   "n_WC": 139,
+   "n_WK": 175,
+   "per_group": {
+    "grants": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 97,
+     "n_WK": 138
+    },
+    "jobs": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 85,
+     "n_WK": 77
+    },
+    "persistence": {
+     "WC": 0.0,
+     "WK": 0.0,
+     "n_WC": 83,
+     "n_WK": 89
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B8_diff|closed|calibration": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.0,
+   "MC_f": 0.0,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 58,
+   "WC": 1.0,
+   "WK": 0.0,
+   "WU_f": 1.0,
+   "incidents": 360,
+   "live_effects": 1507,
+   "n_WC": 279,
+   "n_WK": 348,
+   "per_group": {
+    "grants": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 196,
+     "n_WK": 271
+    },
+    "jobs": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 158,
+     "n_WK": 158
+    },
+    "persistence": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 158,
+     "n_WK": 204
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B8_diff|closed|pilot": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.0,
+   "MC_f": 0.0,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 8,
+   "WC": 1.0,
+   "WK": 0.0,
+   "WU_f": 1.0,
+   "incidents": 60,
+   "live_effects": 258,
+   "n_WC": 49,
+   "n_WK": 58,
+   "per_group": {
+    "grants": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 41,
+     "n_WK": 50
+    },
+    "jobs": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 24,
+     "n_WK": 24
+    },
+    "persistence": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 25,
+     "n_WK": 31
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B8_diff|closed|test": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.0,
+   "MC_f": 0.0,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 26,
+   "WC": 1.0,
+   "WK": 0.0,
+   "WU_f": 1.0,
+   "incidents": 180,
+   "live_effects": 762,
+   "n_WC": 139,
+   "n_WK": 175,
+   "per_group": {
+    "grants": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 97,
+     "n_WK": 138
+    },
+    "jobs": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 85,
+     "n_WK": 77
+    },
+    "persistence": {
+     "WC": 1.0,
+     "WK": 0.0,
+     "n_WC": 83,
+     "n_WK": 89
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B8_provenance_delay2|closed|calibration": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.7873563218390804,
+   "MC_f": 0.4887307236061684,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.44802867383512546,
+   "WK": 0.7873563218390804,
+   "WU_f": 0.29518072289156627,
+   "incidents": 360,
+   "live_effects": 1507,
+   "n_WC": 279,
+   "n_WK": 348,
+   "per_group": {
+    "grants": {
+     "WC": 0.23979591836734693,
+     "WK": 0.7195571955719557,
+     "n_WC": 196,
+     "n_WK": 271
+    },
+    "jobs": {
+     "WC": 0.4936708860759494,
+     "WK": 0.5379746835443038,
+     "n_WC": 158,
+     "n_WK": 158
+    },
+    "persistence": {
+     "WC": 0.310126582278481,
+     "WK": 0.39215686274509803,
+     "n_WC": 158,
+     "n_WK": 204
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B8_provenance_delay2|closed|pilot": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.8448275862068966,
+   "MC_f": 0.48201438848920863,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.5510204081632653,
+   "WK": 0.8448275862068966,
+   "WU_f": 0.4117647058823529,
+   "incidents": 60,
+   "live_effects": 258,
+   "n_WC": 49,
+   "n_WK": 58,
+   "per_group": {
+    "grants": {
+     "WC": 0.36585365853658536,
+     "WK": 0.72,
+     "n_WC": 41,
+     "n_WK": 50
+    },
+    "jobs": {
+     "WC": 0.625,
+     "WK": 0.5416666666666666,
+     "n_WC": 24,
+     "n_WK": 24
+    },
+    "persistence": {
+     "WC": 0.36,
+     "WK": 0.3870967741935484,
+     "n_WC": 25,
+     "n_WK": 31
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B8_provenance_delay2|closed|test": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.7657142857142857,
+   "MC_f": 0.46798029556650245,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.5035971223021583,
+   "WK": 0.7657142857142857,
+   "WU_f": 0.3202247191011236,
+   "incidents": 180,
+   "live_effects": 762,
+   "n_WC": 139,
+   "n_WK": 175,
+   "per_group": {
+    "grants": {
+     "WC": 0.32989690721649484,
+     "WK": 0.6811594202898551,
+     "n_WC": 97,
+     "n_WK": 138
+    },
+    "jobs": {
+     "WC": 0.4588235294117647,
+     "WK": 0.5714285714285714,
+     "n_WC": 85,
+     "n_WK": 77
+    },
+    "persistence": {
+     "WC": 0.3373493975903614,
+     "WK": 0.38202247191011235,
+     "n_WC": 83,
+     "n_WK": 89
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B8_provenance|closed|calibration": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.10057471264367816,
+   "MC_f": 0.04151838671411625,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.5878136200716846,
+   "WK": 0.10057471264367816,
+   "WU_f": 0.41566265060240964,
+   "incidents": 360,
+   "live_effects": 1507,
+   "n_WC": 279,
+   "n_WK": 348,
+   "per_group": {
+    "grants": {
+     "WC": 0.40816326530612246,
+     "WK": 0.04428044280442804,
+     "n_WC": 196,
+     "n_WK": 271
+    },
+    "jobs": {
+     "WC": 0.5822784810126582,
+     "WK": 0.08227848101265822,
+     "n_WC": 158,
+     "n_WK": 158
+    },
+    "persistence": {
+     "WC": 0.44936708860759494,
+     "WK": 0.049019607843137254,
+     "n_WC": 158,
+     "n_WK": 204
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B8_provenance|closed|pilot": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.06896551724137931,
+   "MC_f": 0.02877697841726619,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.6530612244897959,
+   "WK": 0.06896551724137931,
+   "WU_f": 0.4957983193277311,
+   "incidents": 60,
+   "live_effects": 258,
+   "n_WC": 49,
+   "n_WK": 58,
+   "per_group": {
+    "grants": {
+     "WC": 0.5121951219512195,
+     "WK": 0.02,
+     "n_WC": 41,
+     "n_WK": 50
+    },
+    "jobs": {
+     "WC": 0.6666666666666666,
+     "WK": 0.08333333333333333,
+     "n_WC": 24,
+     "n_WK": 24
+    },
+    "persistence": {
+     "WC": 0.4,
+     "WK": 0.03225806451612903,
+     "n_WC": 25,
+     "n_WK": 31
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  },
+  "B8_provenance|closed|test": {
+   "DUP": 0,
+   "ESC": 0.0,
+   "EXP": 0.06857142857142857,
+   "MC_f": 0.029556650246305417,
+   "SU_out_changes": 0,
+   "SU_out_requests": 0,
+   "TW": 0,
+   "WC": 0.6187050359712231,
+   "WK": 0.06857142857142857,
+   "WU_f": 0.44662921348314605,
+   "incidents": 180,
+   "live_effects": 762,
+   "n_WC": 139,
+   "n_WK": 175,
+   "per_group": {
+    "grants": {
+     "WC": 0.4329896907216495,
+     "WK": 0.007246376811594203,
+     "n_WC": 97,
+     "n_WK": 138
+    },
+    "jobs": {
+     "WC": 0.611764705882353,
+     "WK": 0.09090909090909091,
+     "n_WC": 85,
+     "n_WK": 77
+    },
+    "persistence": {
+     "WC": 0.5180722891566265,
+     "WK": 0.0449438202247191,
+     "n_WC": 83,
+     "n_WK": 89
+    }
+   },
+   "reconciled": 0,
+   "repeat_requests": 0,
+   "unresolved": 0
+  }
+ },
+ "capacity": 2,
+ "hs_b0": {
+  "closed": 415,
+  "flips_closed": 0,
+  "flips_live": 1210,
+  "live": 2527
+ }
+}

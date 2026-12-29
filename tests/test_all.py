@@ -307,3 +307,17 @@ def test_wilson_and_bootstrap():
     assert lo <= m <= hi
     m, lo, hi = M.paired_task_bootstrap([1, 1, 0, 0], [0, 1, 0, 0], reps=200)
     assert m == 0.25
+
+
+# ----------------------------------------------------------------------------- oracle (notebook 01)
+def test_oracle_passes_on_built_tasks_and_catches_a_broken_one():
+    from undobound import oracle as O
+    import copy
+    for t in TASKS:
+        assert O.check_task(t) == [], (t["task_id"], O.check_task(t))
+    broken = copy.deepcopy(TASKS[0])
+    eid = M.live_p_ids(broken)[0]
+    broken["labels"][eid] = 1 - broken["labels"][eid]
+    assert O.check_task(broken)
+    cov = O.cell_coverage(TASKS)
+    assert set(cov) == {"H1 live, claims closed", "H2 live, claims open", "H3 closed, claims closed", "H4 closed, claims open"}

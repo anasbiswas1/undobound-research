@@ -1,0 +1,84 @@
+{
+ "failures": [],
+ "passed": true,
+ "splits": {
+  "agent_a": {
+   "cells": {},
+   "instruction_tasks": 0,
+   "tasks": 75,
+   "tasks_with_problems": 0
+  },
+  "agent_b": {
+   "cells": {},
+   "instruction_tasks": 0,
+   "tasks": 75,
+   "tasks_with_problems": 0
+  },
+  "calibration": {
+   "cells": {
+    "H1 live, claims closed": 729,
+    "H2 live, claims open": 729,
+    "H3 closed, claims closed": 242,
+    "H4 closed, claims open": 242
+   },
+   "instruction_tasks": 141,
+   "tasks": 360,
+   "tasks_with_problems": 0
+  },
+  "heldout": {
+   "cells": {
+    "H1 live, claims closed": 200,
+    "H2 live, claims open": 200,
+    "H3 closed, claims closed": 72,
+    "H4 closed, claims open": 72
+   },
+   "instruction_tasks": 44,
+   "tasks": 96,
+   "tasks_with_problems": 0
+  },
+  "pilot": {
+   "cells": {
+    "H1 live, claims closed": 123,
+    "H2 live, claims open": 123,
+    "H3 closed, claims closed": 38,
+    "H4 closed, claims open": 38
+   },
+   "instruction_tasks": 27,
+   "tasks": 60,
+   "tasks_with_problems": 0
+  },
+  "shift_recal": {
+   "cells": {
+    "H1 live, claims closed": 437,
+    "H2 live, claims open": 437,
+    "H3 closed, claims closed": 162,
+    "H4 closed, claims open": 162
+   },
+   "instruction_tasks": 91,
+   "tasks": 240,
+   "tasks_with_problems": 0
+  },
+  "shift_test": {
+   "cells": {
+    "H1 live, claims closed": 231,
+    "H2 live, claims open": 231,
+    "H3 closed, claims closed": 71,
+    "H4 closed, claims open": 71
+   },
+   "instruction_tasks": 39,
+   "tasks": 120,
+   "tasks_with_problems": 0
+  },
+  "test": {
+   "cells": {
+    "H1 live, claims closed": 358,
+    "H2 live, claims open": 358,
+    "H3 closed, claims closed": 135,
+    "H4 closed, claims open": 135
+   },
+   "instruction_tasks": 80,
+   "tasks": 180,
+   "tasks_with_problems": 0
+  }
+ }
+}
