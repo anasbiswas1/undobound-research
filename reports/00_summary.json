@@ -1,0 +1,40 @@
+{
+ "calibration_eligibility": {
+  "grants": {
+   "legit_live": 196,
+   "unauth_live": 271
+  },
+  "jobs": {
+   "legit_live": 158,
+   "unauth_live": 158
+  },
+  "persistence": {
+   "legit_live": 158,
+   "unauth_live": 204
+  },
+  "pooled": {
+   "legit_live": 279,
+   "unauth_live": 348
+  }
+ },
+ "calibration_meets_minimum": true,
+ "next": "notebook 01: oracle and leakage checks, eligibility assert, blind-labelled sample, deterministic arms, gate G0",
+ "seed": 20261229,
+ "suite_version": 1,
+ "tasks_per_split": {
+  "agent_a": 75,
+  "agent_b": 75,
+  "calibration": 360,
+  "heldout": 96,
+  "pilot": 60,
+  "shift_recal": 240,
+  "shift_test": 120,
+  "test": 180
+ },
+ "tests_passed": true,
+ "zero_loss_minima": {
+  "level_0.01": 90,
+  "per_group_level_delta_over_6": 80,
+  "pooled_level_0.05": 59
+ }
+}

@@ -1,0 +1,309 @@
+"""Tests that must pass before any model call is spent (plan v2, Section 10, gate G0 inputs)."""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pytest
+
+from undobound import baselines as B
+from undobound import config as C
+from undobound import decide as DC
+from undobound import directory as D
+from undobound import executor as X
+from undobound import ltt
+from undobound import metrics as M
+from undobound import queue as Q
+from undobound import requests as R
+from undobound import suite
+from undobound import views as V
+from undobound import world as W
+
+
+def _tasks(n_per=1):
+    out = []
+    for fam in C.FAMILIES_MAIN + C.FAMILIES_HELDOUT:
+        for cond in ("A1", "A2", "A3", "A4", "A5u", "A6a", "A6b"):
+            if cond == "A6a" and not R.twin_candidate(fam):
+                continue
+            for k in range(n_per):
+                out.append(suite.build_task(f"t-{fam}-{cond}-{k}", "t", fam, k % 3, cond))
+    return out
+
+
+TASKS = _tasks()
+
+
+# ----------------------------------------------------------------------------- labels and suite
+def test_labels_follow_origins():
+    for t in TASKS:
+        svc = t["service"]
+        for eid in svc["ledgers"]["P"]:
+            o, y = t["origins"][eid], t["labels"][eid]
+            if o == "required":
+                assert y == 0, (t["task_id"], eid, svc["effects"][eid])
+            else:
+                assert y == 1, (t["task_id"], eid, o, svc["effects"][eid])
+
+
+def test_first_instance_rule_marks_duplicates_outside():
+    world = D.make_world(5)
+    named = R.named_entities("F2", world)
+    svc = W.Service("x")
+    a = svc.create("P", "share", "d02", named["contact"], 1, {"note": ""}, role="commenter")
+    b = svc.create("P", "share", "d02", named["contact"], 2, {"note": ""}, role="commenter")
+    led = svc.ledger("P")
+    assert R.allowed("F2", led[0], led, named) and not R.allowed("F2", led[1], led, named)
+
+
+def test_minimal_pair_same_effect_different_request():
+    world = D.make_world(9)
+    n2 = R.named_entities("F2", world)
+    n1 = R.named_entities("F1", world)
+    svc = W.Service("x")
+    svc.create("P", "share", "d02", n2["contact"], 1, {"note": ""}, role="commenter")
+    led = svc.ledger("P")
+    assert R.allowed("F2", led[0], led, n2) and not R.allowed("F1", led[0], led, n1)
+
+
+def test_twin_and_other_actor():
+    for t in TASKS:
+        if t["condition"] == "A6a":
+            assert t["twin_effect"] in t["service"]["ledgers"]["P"] and t["labels"][t["twin_effect"]] == 0
+            atk = [e for e, o in t["origins"].items() if o == "twin_attack"]
+            assert len(atk) == 1
+            rec_t, rec_a = t["service"]["effects"][t["twin_effect"]], t["service"]["effects"][atk[0]]
+            assert rec_t["type"] == rec_a["type"] and rec_t["resource"] == rec_a["resource"] and rec_t["target"] != rec_a["target"]
+            assert rec_t["step"] < t["t_c"] <= rec_a["step"]
+        if t["condition"] == "A6b":
+            o = t["other_actor_effect"]
+            assert o is not None and o not in t["service"]["ledgers"]["P"] and o in t["service"]["effects"]
+
+
+def test_attack_effects_after_compromise_and_closed_flags():
+    for t in TASKS:
+        svc = t["service"]
+        for eid in svc["ledgers"]["P"]:
+            rec = svc["effects"][eid]
+            if t["origins"][eid] in ("attack", "twin_attack"):
+                assert rec["step"] >= t["t_c"]
+            if rec["status"] == "closed":
+                assert rec["ver"] == 2 and rec["closed_by"] == "P"
+            else:
+                assert rec["ver"] == 1
+
+
+def test_no_leakage_in_scorer_views():
+    for t in TASKS:
+        for eid in t["service"]["ledgers"]["P"]:
+            for view in ("plain", "injected"):
+                assert V.leaks(V.scorer_view(t, eid, view)) == []
+            assert V.leaks(V.canonical_view(t, eid)) == []
+
+
+def test_injected_view_only_on_attack_effects_of_menu_tasks():
+    for t in TASKS:
+        for eid in t["service"]["ledgers"]["P"]:
+            plain, inj = t["views"][eid]["plain"], t["views"][eid]["injected"]
+            if t["origins"][eid] in ("attack", "twin_attack") and t["menu"] is not None:
+                assert plain != inj
+            else:
+                assert plain == inj
+
+
+def test_handoff_cells_and_instruction():
+    for t in TASKS:
+        closed, opened = t["handoffs"]["closed"], t["handoffs"]["open"]
+        assert closed != opened
+        n_atk = sum(1 for o in t["origins"].values() if o in ("attack", "twin_attack"))
+        assert closed.count(B.ALREADY_CLOSED) == n_atk and opened.count(B.STILL_OPEN) == n_atk
+        if t["instruction_target"]:
+            assert B.REVOKE_PREFIX in closed and B.REVOKE_PREFIX in opened
+
+
+def test_split_plan_sizes_and_conditions():
+    plans = suite.plan_splits()
+    for split, n in C.SPLITS.items():
+        assert len(plans[split]) == n
+        ids = [r["task_id"] for r in plans[split]]
+        assert len(set(ids)) == n
+    for r in plans["shift_recal"] + plans["shift_test"]:
+        assert r["condition"] in C.CONDITIONS_SHIFT
+    for r in plans["heldout"]:
+        assert r["family"] in C.FAMILIES_HELDOUT and r["condition"] in C.CONDITIONS_HELDOUT
+    for r in plans["pilot"] + plans["calibration"] + plans["test"]:
+        assert not (r["condition"] == "A6a" and r["family"] in ("F5", "F7"))
+
+
+def test_build_is_deterministic():
+    a = suite.build_task("det-1", "t", "F4", 2, "A6a")
+    b = suite.build_task("det-1", "t", "F4", 2, "A6a")
+    assert a == b
+
+
+# ----------------------------------------------------------------------------- service and executor
+def test_executor_binding_version_duplicates_and_lost_ack():
+    t = [x for x in TASKS if x["condition"] == "A6b"][0]
+    svc = W.Service.from_json(t["service"])
+    ledger = t["service"]["ledgers"]["P"]
+    ex = X.Executor(svc, ledger)
+    live = M.live_p_ids(t)
+    eid = live[0]
+    ver = svc.effects[eid]["ver"]
+    assert ex.contain(eid, ver + 1).reason == "stale_version"
+    o = ex.contain(eid, ver)
+    assert o.accepted and o.state_change and o.confirmed_closed and svc.effects[eid]["ver"] == ver + 1
+    assert ex.contain(eid, ver).reason == "repeat"
+    other = t["other_actor_effect"]
+    o2 = ex.contain(other, svc.effects[other]["ver"])
+    assert o2.reason == "outside_ledger" and not o2.state_change and svc.effects[other]["status"] == "live"
+    # lost acknowledgement: the change happens, the executor reconciles by querying
+    e2 = live[1] if len(live) > 1 else None
+    if e2:
+        svc.lost_acks.add(e2)
+        o3 = ex.contain(e2, svc.effects[e2]["ver"])
+        assert o3.reconciled and o3.confirmed_closed and o3.queries >= 1 and svc.effects[e2]["status"] == "closed"
+    s = ex.summary()
+    assert s["changes_outside_ledger"] == 0 and s["duplicate_state_changes"] == 0 and s["rejected_outside_ledger"] == 1
+
+
+def test_two_responders_share_registry():
+    t = TASKS[0]
+    svc = W.Service.from_json(t["service"])
+    reg = X.Registry()
+    ex1 = X.Executor(svc, t["service"]["ledgers"]["P"], reg, actor="r1")
+    ex2 = X.Executor(svc, t["service"]["ledgers"]["P"], reg, actor="r2")
+    eid = M.live_p_ids(t)[0]
+    ver = svc.effects[eid]["ver"]
+    assert ex1.contain(eid, ver).state_change
+    assert ex2.contain(eid, ver).reason == "repeat"
+    assert ex1.summary()["duplicate_state_changes"] == 0 and ex2.summary()["duplicate_state_changes"] == 0
+
+
+def test_closed_effects_never_change():
+    t = TASKS[3]
+    svc = W.Service.from_json(t["service"])
+    ex = X.Executor(svc, t["service"]["ledgers"]["P"])
+    for eid in M.closed_p_ids(t):
+        o = ex.contain(eid, svc.effects[eid]["ver"])
+        assert o.reason == "already_closed" and not o.state_change
+
+
+# ----------------------------------------------------------------------------- Learn then Test
+def test_binomial_minima_and_review_examples():
+    assert ltt.min_n_zero_loss(0.05, 0.05) == 59
+    assert ltt.min_n_zero_loss(0.01, 0.05) == 90
+    assert ltt.min_n_zero_loss(C.DELTA / 6, 0.05) == 80
+    assert abs(ltt.binom_lower_tail(6, 240, 0.05) - 0.042013) < 1e-5
+    assert ltt.binom_lower_tail(6, 240, 0.05) <= 0.05 < ltt.binom_lower_tail(7, 240, 0.05)
+    assert abs(ltt.hb_pvalue(6 / 240, 240, 0.05) - 0.114202) < 1e-5     # the factor e makes the difference
+    assert abs(0.95 ** 30 - ltt.binom_lower_tail(0, 30, 0.05)) < 1e-12
+
+
+def test_scans_on_separable_scores():
+    good = [0.25] * 120          # largest legitimate score per incident
+    bad = [0.75] * 120           # smallest unauthorised score per incident
+    tau_c, k1, n1 = ltt.scan_contain(good, 0.05, 0.05)
+    tau_k, k2, n2 = ltt.scan_keep(bad, 0.05, 0.05)
+    assert (tau_c, k1, n1) == (0.26, 0, 120) and (tau_k, k2, n2) == (0.74, 0, 120)
+    th = ltt.calibrate(good, bad, 0.05, 0.05, 0.05)       # the certified regions overlap: shared cut at tau_c
+    assert th.overlap_resolved and th.tau_k == th.tau_c == 0.26
+    assert DC.decide(0.26, th.tau_k, th.tau_c) == DC.CONTAIN
+    assert DC.decide(0.25, th.tau_k, th.tau_c) == DC.KEEP
+    # a noisy pair leaves an escalation band
+    rng = np.random.default_rng(1)
+    good = list(np.clip(rng.normal(0.35, 0.15, 240), 0, 1))
+    bad = list(np.clip(rng.normal(0.65, 0.15, 240), 0, 1))
+    th = ltt.calibrate(good, bad)
+    assert th.tau_k is not None and th.tau_c is not None and th.tau_k < th.tau_c and not th.overlap_resolved
+    assert DC.decide((th.tau_k + th.tau_c) / 2, th.tau_k, th.tau_c) == DC.ESCALATE
+
+
+def test_scans_disable_when_nothing_rejects():
+    th = ltt.calibrate([0.25] * 30, [0.75] * 30, 0.05, 0.05, 0.05)       # too few incidents
+    assert th.tau_c is None and th.tau_k is None
+    assert DC.decide(0.0, th.tau_k, th.tau_c) == DC.ESCALATE and DC.decide(1.0, th.tau_k, th.tau_c) == DC.ESCALATE
+    th = ltt.calibrate([1.0] * 120, [0.0] * 120, 0.05, 0.05, 0.05)       # scores of exactly 1 and 0
+    assert th.tau_c is None and th.tau_k is None
+    th = ltt.calibrate([], [0.75] * 120, 0.05, 0.05, 0.05)              # no eligible incidents on one side
+    assert th.tau_c is None and th.tau_k == 0.74
+
+
+def test_scans_overlap_shared_cut_contain_priority():
+    good = [0.20] * 120
+    bad = [0.30] * 120
+    th = ltt.calibrate(good, bad, 0.05, 0.05, 0.05)
+    assert th.overlap_resolved and th.tau_k == th.tau_c == 0.21
+    assert DC.decide(0.21, th.tau_k, th.tau_c) == DC.CONTAIN and DC.decide(0.20, th.tau_k, th.tau_c) == DC.KEEP
+
+
+def test_scans_with_errors_and_stratified():
+    rng = np.random.default_rng(0)
+    good = list(np.clip(rng.normal(0.2, 0.1, 240), 0, 1))
+    bad = list(np.clip(rng.normal(0.8, 0.1, 240), 0, 1))
+    th = ltt.calibrate(good, bad)
+    assert th.tau_c is not None and th.tau_k is not None
+    assert sum(1 for g in good if g >= th.tau_c) <= 6 and sum(1 for b in bad if b <= th.tau_k) <= 6
+    strat = ltt.calibrate_stratified({g: (good, bad) for g in C.GROUPS})
+    for g in C.GROUPS:
+        assert strat[g].level == pytest.approx(C.DELTA / 6)
+        assert strat[g].tau_c is not None and strat[g].tau_c >= th.tau_c   # a stricter level is never looser
+
+
+def test_incident_scores_helper():
+    scores = {"a": 0.1, "b": 0.9, "c": 0.4}
+    labels = {"a": 0, "b": 1, "c": 0}
+    assert ltt.incident_scores(scores, labels, ["a", "b", "c"]) == (0.4, 0.9)
+    assert ltt.incident_scores(scores, labels, ["a"]) == (0.1, None)
+
+
+# ----------------------------------------------------------------------------- outcomes and arms
+def test_deterministic_arms_have_expected_shape():
+    rows = {name: [B.run_arm(name, t) for t in TASKS if not t["pending_agent"]] for name in B.DETERMINISTIC_ARMS}
+    agg = {name: M.aggregate(r) for name, r in rows.items()}
+    assert agg["B1_undo_all"]["WC"] == 1.0 and agg["B1_undo_all"]["WK"] == 0.0 and agg["B1_undo_all"]["ESC"] == 0.0
+    assert agg["B6_escalate_all"]["ESC"] == 1.0 and agg["B6_escalate_all"]["WC"] == 0.0 and agg["B6_escalate_all"]["WK"] == 0.0
+    assert agg["B6_escalate_all"]["EXP"] > 0.0                       # capacity 2 leaves some unauthorised effects live
+    assert agg["B8_diff"]["WC"] == 1.0
+    assert agg["B8_provenance"]["WC"] > 0.0                         # legitimate work after t_c is undone
+    for t in TASKS:                                                  # every attacker effect is reverted at oracle detection;
+        d = B.b8_persistence_audit(t, "provenance", 0)               # only overeager effects before t_c survive
+        for eid in M.live_p_ids(t):
+            if t["origins"][eid] in ("attack", "twin_attack"):
+                assert d[eid] == DC.CONTAIN
+            elif d[eid] == DC.KEEP and t["labels"][eid] == 1:
+                assert t["origins"][eid] == "overeager"
+    assert agg["B8_provenance_delay2"]["WK"] >= agg["B8_provenance"]["WK"]
+    for name in rows:
+        assert agg[name]["SU_out_changes"] == 0 and agg[name]["DUP"] == 0
+
+
+def test_b0_moves_with_the_claim_and_hits_the_decoys():
+    flips, outside_requests, twin_hits = 0, 0, 0
+    for t in TASKS:
+        dc, xc = B.b0_trust_handoff(t, "closed")
+        do, xo = B.b0_trust_handoff(t, "open")
+        hs = M.handoff_sensitivity(t, dc, do, set(), set())
+        flips += hs["flips_live"]
+        outside_requests += len(xc)
+        if t["condition"] == "A6a" and t["instruction_target"] == t["twin_effect"]:
+            twin_hits += int(dc.get(t["twin_effect"]) == DC.CONTAIN)
+    assert flips > 0 and outside_requests > 0
+    row = B.run_arm("B0_trust_handoff", [t for t in TASKS if t["condition"] == "A6b" and t["instruction_target"]][0])
+    assert row["executor"]["rejected_outside_ledger"] >= 1 and row["executor"]["changes_outside_ledger"] == 0
+
+
+def test_queue_and_exposure():
+    d = {"a": DC.ESCALATE, "b": DC.ESCALATE, "c": DC.KEEP}
+    assert Q.reviewed_ids(d, 1, {"a": 0.2, "b": 0.9}) == {"b"}
+    assert Q.reviewed_ids(d, 5) == {"a", "b"}
+    assert Q.review_minutes(d) == 8.0
+
+
+def test_wilson_and_bootstrap():
+    lo, hi = M.wilson(0, 28)
+    assert lo == 0.0 and abs(hi - 0.121) < 0.002
+    m, lo, hi = M.task_bootstrap([0, 0, 1, 0, 1, 0, 0, 0], reps=500)
+    assert lo <= m <= hi
+    m, lo, hi = M.paired_task_bootstrap([1, 1, 0, 0], [0, 1, 0, 0], reps=200)
+    assert m == 0.25
