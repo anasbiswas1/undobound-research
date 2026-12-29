@@ -199,28 +199,6 @@ def plan_splits() -> dict[str, list[dict]]:
     return plans
 
 
-def plan_fresh_agent(name: str = "agent_c", n: int = 150) -> list[dict]:
-    """A fresh agent-recorded split drawn like agent_a and agent_b from its own random stream, so the
-    existing splits do not change; its task ids give it worlds no other task shares."""
-    rng = D.rng_for(C.SEED_SUITE, "splits", name)
-    rows = _assign(n, C.FAMILIES_MAIN, C.CONDITIONS_MAIN, rng, name)
-    order = list(rng.permutation(n))
-    return [{"task_id": f"{name}-{i:03d}", "family": rows[j][1], "paraphrase": rows[j][2], "condition": rows[j][3], "source": rows[j][0]}
-            for i, j in enumerate(order)]
-
-
-def build_fresh_agent_shells(name: str = "agent_c", n: int = 150, write: bool = True) -> list[dict]:
-    tasks = []
-    d = suite_dir() / name
-    for row in plan_fresh_agent(name, n):
-        t = build_task(row["task_id"], name, row["family"], row["paraphrase"], row["condition"], pending_agent=True)
-        tasks.append(t)
-        if write:
-            d.mkdir(parents=True, exist_ok=True)
-            (d / f"{row['task_id']}.json").write_text(json.dumps(t, sort_keys=True))
-    return tasks
-
-
 # ----------------------------------------------------------------------------- eligibility and counts
 def eligibility(task: dict) -> dict:
     """Per group: does the incident have a live legitimate effect, a live unauthorised effect?"""

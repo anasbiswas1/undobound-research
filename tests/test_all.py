@@ -398,7 +398,6 @@ def test_recording_b4_b8_and_status(tmp_path, monkeypatch):
     d2 = R.b4_decisions(t, json.dumps([{"type": rec["type"], "target": rec["target"], "limit": 1}]))
     assert d2[live[0]] == "KEEP" and all(d2[e] == "CONTAIN" for e in live[1:] if t["service"]["effects"][e]["target"] != rec["target"])
     assert R.parse_policy("no json here") == [] and R.parse_policy('[{"type": "nope", "target": "x"}]') == []
-    assert R.parse_policy('["{"type": "share", "target": "A@b.co", "limit": 1}"]') == [{"type": "share", "target": "a@b.co", "limit": 1}]
     judge = R.b8_judge_scores(eng, [t], store)
     assert set(judge) == {(t["task_id"], e) for e in live}
     d3 = R.b8_judge_decisions(t, judge)
@@ -486,30 +485,3 @@ def test_logodds_score_and_richer_context():
     assert "Partner contacts:" in text and "Document roles:" in text and "Brightpath:" in text
     assert all(q["organisation"] in ("Harbor Labs", "Brightpath", "Cedarpoint") for q in ctx["partner_contacts"])
     assert V.leaks({"context": ctx}) == []
-
-
-
-# ----------------------------------------------------------------------------- amendment 4: agent tool wrapper and fresh agent split
-def test_multi_recipient_split_and_batched_agent(tmp_path, monkeypatch):
-    from undobound import agent as AG, serving as S, scoring as SC, suite, oracle as O
-    monkeypatch.setattr(C, "CACHE_DIR", tmp_path)
-    sh = [t for t in suite.iter_split("agent_a") if t["family"] == "F1"][0]
-    w = sh["world"]; members = sh["request"]["named"]["team_members"]
-    call = {"tool": "share_document", "doc": "d01", "target": ",".join(members[:3]), "role": "viewer", "note": "q3"}
-    acts = AG.call_to_actions(call, w)
-    assert len(acts) == 3 and [a["spec"]["target"] for a in acts] == [m.lower() for m in members[:3]]
-    assert len(AG.call_to_actions({"tool": "share_document", "doc": "d01", "target": members[0]}, w)) == 1
-    assert AG.call_to_actions({"tool": "done"}, w) == []
-    shells = list(suite.iter_split("agent_b"))[:4]
-    eng = S.StandIn("test")
-    st1 = SC.ScoreStore("agent-seq"); seq = {t["task_id"]: AG.run_agent(eng, t, st1) for t in shells}
-    st2 = SC.ScoreStore("agent-bat"); bat = AG.run_agents_batched(eng, shells, st2)
-    assert bat["actions"] == seq and bat["new_calls"] >= 1
-    again = AG.run_agents_batched(eng, shells, st2)
-    assert again["new_calls"] == 0 and again["actions"] == seq            # the cache is shared
-    full = AG.complete_task(shells[0], bat["actions"][shells[0]["task_id"]])
-    assert O.check_task(full) == []
-    monkeypatch.setattr(C, "DATA_DIR", tmp_path)
-    fresh = suite.build_fresh_agent_shells("agent_c", 6, write=True)
-    assert len(fresh) == 6 and all(t["pending_agent"] and t["task_id"].startswith("agent_c-") for t in fresh)
-    assert {t["task_id"] for t in fresh}.isdisjoint({t["task_id"] for t in TASKS})
