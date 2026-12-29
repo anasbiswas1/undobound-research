@@ -1,0 +1,12 @@
+{
+ "dpi_min": 600,
+ "figures": [
+  "fig1_framework",
+  "fig2_mechanism",
+  "fig3_tradeoff",
+  "fig4_exposure",
+  "fig5_handoff_cells",
+  "fig6_live_loop",
+  "fig7_shift"
+ ]
+}

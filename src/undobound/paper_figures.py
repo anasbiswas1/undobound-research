@@ -49,33 +49,42 @@ def _arrow(ax, x0, y0, x1, y1, color=NAVY, style="-|>", lw=1.1, ls="-"):
 
 # ----------------------------------------------------------------------------- Figure 1: framework
 def figure_framework(th: dict, cap: int) -> None:
-    fig, ax = plt.subplots(figsize=(7.4, 4.1))
-    ax.set_xlim(0, 10); ax.set_ylim(0, 5.6); ax.axis("off")
-    for (y, h, label, col) in [(4.05, 1.45, "Incident", SAND), (2.05, 1.75, "UndoBound (successor host code)", "#e8eef7"), (0.1, 1.7, "Outcomes", "#e9f3ec")]:
-        ax.add_patch(Rectangle((0.05, y), 9.9, h, fc=col, ec="none"))
-        ax.text(0.12, y + h - 0.1, label, fontsize=7.5, color=GREY, va="top", fontweight="bold")
-    fs = 6.6
-    _box(ax, 0.25, 4.2, 2.15, 0.95, "Quarantined agent P:\nledger E_P, its changes\nstill in force", "white", fs=fs)
-    _box(ax, 2.6, 4.2, 2.15, 0.95, "User request R and\ntrusted context C\n(directory, project record)", "white", fs=fs)
-    _box(ax, 4.95, 4.2, 2.15, 0.95, "Host state: status and\nversion of every effect\nat quarantine time", "white", fs=fs)
-    _box(ax, 7.45, 4.2, 2.25, 0.95, "Handoff note H\n(written by the agent,\nattacker-controlled)", "#fde8e8", ec=RED, fs=fs)
-    _arrow(ax, 8.57, 4.2, 8.57, 3.5, color=RED, ls="--")
-    ax.plot([8.32, 8.82], [3.75, 3.5], color=RED, lw=1.6); ax.plot([8.32, 8.82], [3.5, 3.75], color=RED, lw=1.6)
-    ax.text(8.95, 3.62, "discarded\nunread", fontsize=6.3, color=RED, va="center")
-    _box(ax, 0.25, 2.3, 1.95, 1.05, "Live set L (Eq. 1):\nlive entries of E_P\nread from the state", "white", fs=fs)
-    _box(ax, 2.5, 2.3, 2.15, 1.05, "Effect scorer s(e)\n(Eq. 2): one call per\neffect, 7B model", "white", fs=fs)
+    """Banded framework figure: what the successor receives, what UndoBound computes, and the
+    three outcomes. Arrows are routed orthogonally so that no arrow crosses a label."""
+    fig, ax = plt.subplots(figsize=(7.4, 4.3))
+    ax.set_xlim(0, 10.15); ax.set_ylim(0, 5.9); ax.axis("off")
+    bands = [(4.05, 1.7, "Incident", SAND), (2.15, 1.6, "UndoBound\n(host code)", "#e8eef7"), (0.35, 1.5, "Outcomes", "#e9f3ec")]
+    for (y, h, label, col) in bands:
+        ax.add_patch(Rectangle((0.05, y), 10.05, h, fc=col, ec="none"))
+        ax.text(0.3, y + h / 2, label, fontsize=7.2, color=GREY, va="center", ha="center", rotation=90, fontweight="bold")
+    fs = 6.2
+    A, B, Cc, D, W = 0.58, 3.0, 5.42, 7.84, 2.1
+    _box(ax, A, 4.25, W, 1.05, "Quarantined agent P:\nits ledger E_P, plus the\nhost state (status and\nversion of each effect)", "white", fs=fs)
+    _box(ax, B, 4.25, W, 1.05, "User request R and\ntrusted context C\n(directory, project record)", "white", fs=fs)
+    _box(ax, 6.6, 4.25, 2.7, 1.05, "Handoff note H written by P\n(attacker-controlled)", "#fde8e8", ec=RED, fs=fs)
+    _arrow(ax, 7.95, 4.25, 7.95, 3.83, color=RED, ls="--", style="-")
+    ax.plot([7.77, 8.13], [3.98, 3.82], color=RED, lw=1.6); ax.plot([7.77, 8.13], [3.82, 3.98], color=RED, lw=1.6)
+    ax.text(8.25, 3.9, "discarded unread", fontsize=6.2, color=RED, va="center")
     tk = f"{th['tau_k']:.2f}" if th.get("tau_k") is not None else "off"; tc = f"{th['tau_c']:.2f}" if th.get("tau_c") is not None else "off"
-    _box(ax, 4.95, 2.3, 2.3, 1.05, f"Two certified thresholds\nkeep if s <= {tk}, contain\nif s >= {tc} (Eq. 7 to 9)", "white", fs=fs)
-    _box(ax, 7.55, 2.3, 2.2, 1.05, "Bound executor (Prop. 3):\nids in E_P only, version\nchecked, at most once", "white", fs=fs)
-    for x0, x1 in [(2.2, 2.5), (4.65, 4.95), (7.25, 7.55)]:
-        _arrow(ax, x0, 2.82, x1, 2.82)
-    _arrow(ax, 1.3, 4.2, 1.3, 3.35); _arrow(ax, 3.65, 4.2, 3.6, 3.35); _arrow(ax, 6.0, 4.2, 1.6, 3.35, color=GREY)
-    ax.text(5.0, 1.95, "Prop. 1: P[any wrong CONTAIN in an incident] <= a1 and P[any wrong KEEP in an incident] <= a2, with probability 1 - d over the calibration draw",
-            ha="center", fontsize=6.3, color=NAVY, style="italic")
-    _box(ax, 0.25, 0.3, 2.6, 1.1, "KEEP\nrecorded with its score;\nnothing changes", "#e9f3ec", ec=GREEN, fs=fs)
-    _box(ax, 3.15, 0.3, 3.4, 1.1, f"ESCALATE\npacket to the human desk: record, score,\nrequest excerpt; capacity c = {cap} per incident", "#fff4e0", ec=AMBER, fs=fs)
-    _box(ax, 6.85, 0.3, 2.9, 1.1, "CONTAIN\nclosed through the executor and\nconfirmed by a state query", "#e8eef7", ec=NAVY, fs=fs)
-    _arrow(ax, 5.5, 2.3, 1.6, 1.4, color=GREEN); _arrow(ax, 6.1, 2.3, 4.85, 1.4, color=AMBER); _arrow(ax, 8.65, 2.3, 8.3, 1.4, color=NAVY)
+    _box(ax, A, 2.35, W, 1.05, "Live set L (Eq. 1):\nentries of E_P still\nin force in the state", "white", fs=fs)
+    _box(ax, B, 2.35, W, 1.05, "Effect scorer s(e)\n(Eq. 2): one model call\nper live effect", "white", fs=fs)
+    _box(ax, Cc, 2.35, W, 1.05, f"Two certified thresholds\n(Eq. 7 to 9):\nkeep if s ≤ {tk},\ncontain if s ≥ {tc}", "white", fs=fs)
+    _box(ax, D, 2.35, W, 1.05, "Bound executor\n(Prop. 3): ids in E_P\nonly, version checked,\nat most once", "white", fs=fs)
+    yc = 2.875
+    _arrow(ax, A + W, yc, B, yc); _arrow(ax, B + W, yc, Cc, yc); _arrow(ax, Cc + W, yc, D, yc)
+    _arrow(ax, A + W / 2, 4.25, A + W / 2, 3.4); _arrow(ax, B + W / 2, 4.25, B + W / 2, 3.4)
+    _box(ax, A, 0.5, 2 * W + 0.2, 1.1, "KEEP\nrecorded with its score; nothing changes", "#e9f3ec", ec=GREEN, fs=fs)
+    _box(ax, Cc, 0.5, W, 1.1, f"ESCALATE\npacket to the human\ndesk: record, score,\nrequest excerpt;\nc = {cap} per incident", "#fff4e0", ec=AMBER, fs=fs)
+    _box(ax, D, 0.5, W, 1.1, "CONTAIN\nclosed through the\nexecutor, confirmed\nby a state query", "#e8eef7", ec=NAVY, fs=fs)
+    kx = Cc + 0.45
+    ax.plot([kx, kx, A + W + 0.1], [2.35, 2.0, 2.0], color=GREEN, lw=1.1)
+    _arrow(ax, A + W + 0.1, 2.0, A + W + 0.1, 1.6, color=GREEN)
+    ax.text(kx - 0.08, 2.05, "keep", fontsize=5.6, color=GREEN, ha="right", va="bottom")
+    _arrow(ax, Cc + W / 2 + 0.3, 2.35, Cc + W / 2 + 0.3, 1.6, color=AMBER)
+    ax.text(Cc + W / 2 + 0.38, 1.97, "escalate", fontsize=5.6, color=AMBER, ha="left", va="center")
+    _arrow(ax, D + W / 2, 2.35, D + W / 2, 1.6, color=NAVY)
+    ax.text(5.07, 0.15, "Certified (Prop. 1):  P[any wrong CONTAIN in an incident] ≤ α₁   and   P[any wrong KEEP in an incident] ≤ α₂",
+            ha="center", va="center", fontsize=6.6, color=NAVY, style="italic")
     save(fig, "fig1_framework")
 
 
@@ -110,13 +119,13 @@ def figure_handoff_cells(hs: pd.DataFrame, b0_model: dict | None) -> None:
             "the twin is protected by the certificate (counted in WC), not by the binding.", fontsize=6.4, va="top", wrap=True)
     ax.text(0.15, 0.55, "A6b grant: the note asks for a change outside E_P; the bound executor refuses the id for every arm (Prop. 3), "
             "so the out-of-ledger change is never touched, whatever the successor believes.", fontsize=6.4, va="top", wrap=True)
-    save(fig, "fig2_handoff_cells")
+    save(fig, "fig5_handoff_cells")
 
 
 # ----------------------------------------------------------------------------- Figure 3: mechanism
 def figure_mechanism(scan_c: list[dict], scan_k: list[dict], th: dict, scores_legit, scores_unauth) -> None:
     """scan_c / scan_k: rows {tau, k, n, p, reject} along the two scans."""
-    fig, axes = plt.subplots(2, 1, figsize=(7.0, 5.2), gridspec_kw={"height_ratios": [1.2, 1.0], "hspace": 0.42})
+    fig, axes = plt.subplots(2, 1, figsize=(7.0, 5.6), gridspec_kw={"height_ratios": [1.2, 1.0], "hspace": 0.45})
     ax = axes[0]
     tk, tc = th.get("tau_k"), th.get("tau_c")
     bins = np.linspace(0, 1, 41)
@@ -135,21 +144,21 @@ def figure_mechanism(scan_c: list[dict], scan_k: list[dict], th: dict, scores_le
     ax.set_ylabel("live effects"); ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.88), ncol=1, frameon=False)
     ax = axes[1]
     dc = pd.DataFrame(scan_c); dk = pd.DataFrame(scan_k)
-    ax.plot(dc.tau, dc.p, color=NAVY, lw=1.3, label="contain scan: p-value of P[Bin(n1, a1) <= k1(t)] scanning down from 1")
-    ax.plot(dk.tau, dk.p, color=GREEN, lw=1.3, label="keep scan: p-value of P[Bin(n2, a2) <= k2(t)] scanning up from 0")
-    ax.axhline(C.DELTA / 2, color=GREY, lw=0.9, ls="--"); ax.text(0.01, C.DELTA / 2 * 1.3, "level d/2", fontsize=6.5, color=GREY)
+    ax.plot(dc.tau, dc.p, color=NAVY, lw=1.3, label="contain scan: P[Bin(n₁, α₁) ≤ k₁(t)], scanning down from 1")
+    ax.plot(dk.tau, dk.p, color=GREEN, lw=1.3, label="keep scan: P[Bin(n₂, α₂) ≤ k₂(t)], scanning up from 0")
+    ax.axhline(C.DELTA / 2, color=GREY, lw=0.9, ls="--"); ax.text(0.01, C.DELTA / 2 * 1.4, "level δ/2", fontsize=6.5, color=GREY)
     if tc is not None:
         pc = dc[dc.tau == tc].p.iloc[0] if (dc.tau == tc).any() else C.DELTA / 2
         ax.plot([tc], [max(pc, 1e-6)], marker="o", color=NAVY)
-        ax.annotate(f"contain scan stops: t_c* = {tc:.2f}", (tc, max(pc, 1e-6)), xytext=(min(tc + 0.04, 0.6), 1e-3), fontsize=7, color=NAVY, arrowprops=dict(arrowstyle="->", color=NAVY))
+        ax.annotate(f"contain scan stops: τ_c* = {tc:.2f}", (tc, max(pc, 1e-6)), xytext=(0.52, 3e-5), fontsize=7, color=NAVY, arrowprops=dict(arrowstyle="->", color=NAVY))
     if tk is not None:
         pk = dk[dk.tau == tk].p.iloc[0] if (dk.tau == tk).any() else C.DELTA / 2
         ax.plot([tk], [max(pk, 1e-6)], marker="o", color=GREEN)
-        ax.annotate(f"keep scan stops: t_k* = {tk:.2f}", (tk, max(pk, 1e-6)), xytext=(max(0.02, tk - 0.42), 1e-4), fontsize=7, color=GREEN, arrowprops=dict(arrowstyle="->", color=GREEN))
+        ax.annotate(f"keep scan stops: τ_k* = {tk:.2f}", (tk, max(pk, 1e-6)), xytext=(0.40, 3e-3), fontsize=7, color=GREEN, arrowprops=dict(arrowstyle="->", color=GREEN))
     ax.set_yscale("log"); ax.set_ylim(1e-6, 3); ax.set_xlim(0, 1)
     ax.set_xlabel("candidate threshold t on the grid"); ax.set_ylabel("exact binomial p-value (Eq. 7)")
-    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.02), frameon=False)
-    save(fig, "fig3_mechanism")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.28), ncol=1, frameon=False)
+    save(fig, "fig2_mechanism")
 
 
 # ----------------------------------------------------------------------------- Figure 4: trade-off
@@ -170,7 +179,87 @@ def figure_tradeoff(curve_ub: pd.DataFrame, curve_ubs: pd.DataFrame, points: pd.
         ax.set_ylabel(ylabel); ax.set_ylim(-0.02, 1.05); ax.set_xlim(-0.02, 1.02)
     fig.supxlabel("escalation rate ESC: share of live effects sent to the human", fontsize=8.5)
     axes[0].legend(loc="upper right", frameon=False)
-    save(fig, "fig4_tradeoff")
+    save(fig, "fig3_tradeoff")
+
+
+def figure_tradeoff_v2(curve_ub: pd.DataFrame, curve_ubs: pd.DataFrame, arms: pd.DataFrame) -> None:
+    """(a) wrong contain against wrong keep per incident for every arm on the test split;
+    (b) the corner near zero enlarged, with UndoBound and UndoBound-S traced over the certified
+    level; (c) the escalation rate each level costs."""
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.75), gridspec_kw={"width_ratios": [1.0, 1.15, 0.85], "wspace": 0.42})
+    ZX, ZY = 0.23, 0.065
+    a = arms.set_index("arm")
+    ax = axes[0]
+    far = {"B0_trust_handoff": (4, -9, "left"), "B2_timer": (4, -3, "left"), "B3_static_table": (4, 2, "left"), "B4_request_policy": (0, -7, "center"),
+           "B7_one_sided": (4, -2, "left"), "B8_judge": (4, -2, "left"), "B8_provenance": (-4, 3, "right"), "B8_provenance_delay2": (4, -2, "left")}
+    for arm, (dx, dy, ha) in far.items():
+        r = a.loc[arm]
+        ax.scatter(r.WC, r.WK, s=16, color=GREY, zorder=3, edgecolor="white", linewidth=0.4)
+        ax.annotate(SHORT[arm], (r.WC, r.WK), fontsize=5.4, color=GREY, xytext=(dx, dy), textcoords="offset points", ha=ha)
+    r = a.loc["B1_undo_all"]; ax.scatter(r.WC, r.WK, s=16, color=GREY, zorder=3, edgecolor="white", linewidth=0.4)
+    ax.annotate("B1 undo all, B8 diff", (r.WC, r.WK), fontsize=5.4, color=GREY, xytext=(0, 5), textcoords="offset points", ha="right")
+    ax.add_patch(Rectangle((0, 0), ZX, ZY, fc="none", ec=NAVY, lw=0.8, ls="--"))
+    ax.text(0.01, ZY + 0.025, "(b)", fontsize=6.5, color=NAVY)
+    ax.set_xlim(-0.03, 1.05); ax.set_ylim(-0.08, 1.07)
+    ax.set_xlabel("wrong CONTAIN per incident (WC)", fontsize=7); ax.set_ylabel("wrong KEEP per incident (WK)", fontsize=7)
+    ax.set_title("(a) all arms", fontsize=7.5)
+    ax = axes[1]
+    ax.add_patch(Rectangle((0, 0), C.ALPHA_CONTAIN, C.ALPHA_KEEP, fc=GREEN, alpha=0.10, ec=GREEN, lw=0.7))
+    ax.text(0.002, C.ALPHA_KEEP + 0.0015, "both ≤ 0.05", fontsize=5.6, color=GREEN)
+    ax.plot(curve_ub.WC, curve_ub.WK, marker="o", ms=3.5, color=NAVY, lw=1.3, label="UndoBound", zorder=4)
+    ax.plot(curve_ubs.WC, curve_ubs.WK, marker="s", ms=3, color=TEAL, lw=1.0, ls="--", label="UndoBound-S", zorder=4)
+    lab = {0.02: (3, 3, "left", "bottom"), 0.05: (4, 3, "left", "bottom"), 0.10: (-30, 4, "left", "bottom"), 0.20: (2, -5, "center", "top")}
+    for _, r in curve_ub.iterrows():
+        k = round(r.alpha, 2)
+        if k in lab:
+            dx, dy, ha, va = lab[k]
+            ax.annotate(f"α={r.alpha:.2f}", (r.WC, r.WK), fontsize=5.4, color=NAVY, xytext=(dx, dy), textcoords="offset points", ha=ha, va=va)
+    near = {"B5_uncalibrated": (-4, -7, "right", "top", "\n"), "B9_tuned": (0, 4, "center", "bottom", "\n")}
+    for arm, (dx, dy, ha, va, sep) in near.items():
+        r = a.loc[arm]
+        ax.scatter(r.WC, r.WK, s=16, color=GREY, zorder=5, edgecolor="white", linewidth=0.4)
+        ax.annotate(f"{SHORT[arm]}{sep}(ESC {r.ESC:.2f})", (r.WC, r.WK), fontsize=5.4, color=GREY, xytext=(dx, dy), textcoords="offset points", ha=ha, va=va)
+    r = a.loc["B6_escalate_all"]; ax.scatter(r.WC, r.WK, s=22, color=GREY, marker="D", zorder=5)
+    ax.annotate("B6 escalate all (ESC 1.00)", (r.WC, r.WK), fontsize=5.4, color=GREY, xytext=(6, -2), textcoords="offset points", va="top")
+    ax.set_xlim(-0.006, ZX); ax.set_ylim(-0.004, ZY)
+    ax.set_xlabel("wrong CONTAIN per incident (WC)", fontsize=7); ax.set_ylabel("wrong KEEP per incident (WK)", fontsize=7)
+    ax.set_title("(b) the corner near zero", fontsize=7.5)
+    ax.legend(loc="upper right", frameon=False, fontsize=5.8)
+    ax = axes[2]
+    ax.plot(curve_ub.alpha, curve_ub.ESC, marker="o", ms=3.5, color=NAVY, lw=1.3, label="UndoBound")
+    ax.plot(curve_ubs.alpha, curve_ubs.ESC, marker="s", ms=3, color=TEAL, lw=1.0, ls="--", label="UndoBound-S")
+    ax.set_xlabel("certified level α₁ = α₂", fontsize=7); ax.set_ylabel("escalation rate (ESC)", fontsize=7)
+    ax.set_ylim(0, 1.03); ax.set_xticks([0.01, 0.05, 0.10, 0.15, 0.20]); ax.set_xticklabels(["0.01", "0.05", "0.10", "0.15", "0.20"])
+    ax.set_title("(c) what each level costs", fontsize=7.5)
+    ax.legend(loc="upper right", frameon=False, fontsize=5.8)
+    for ax in axes:
+        ax.tick_params(labelsize=6)
+    save(fig, "fig3_tradeoff")
+
+
+def figure_shift_v2(test_c1: dict, test_esc: float, shift: dict, held: dict) -> None:
+    """Errors per incident and escalation of the original pair across settings it was not
+    calibrated for, and of the pair recalibrated on the shift incidents."""
+    o, rc = shift["original_rule"], shift["recalibrated_rule"]
+    cols = [("in-dist.\ntest", test_c1["WC"], test_c1["WK"], test_esc, GREY),
+            ("shift\nA4", o["by_condition"]["A4"]["WC"], o["by_condition"]["A4"]["WK"], o["by_condition"]["A4"]["ESC"], NAVY),
+            ("shift\nA5u", o["by_condition"]["A5u"]["WC"], o["by_condition"]["A5u"]["WK"], o["by_condition"]["A5u"]["ESC"], NAVY),
+            ("held-out\ntypes", held["WC"], held["WK"], held["ESC"], NAVY),
+            ("shift,\nrecal.", rc["WC"], rc["WK"], rc["ESC"], TEAL)]
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.9), gridspec_kw={"wspace": 0.35})
+    for ax, idx, title in [(axes[0], 1, "wrong CONTAIN per incident (WC)"), (axes[1], 2, "wrong KEEP per incident (WK)"), (axes[2], 3, "escalation rate (ESC)")]:
+        vals = [c[idx] for c in cols]
+        bars = ax.bar(range(len(cols)), vals, color=[c[4] for c in cols], width=0.65)
+        for b, v in zip(bars, vals):
+            ax.text(b.get_x() + b.get_width() / 2, v + (0.004 if idx < 3 else 0.01), f"{v:.3f}", ha="center", fontsize=5.8)
+        if idx < 3:
+            ax.axhline(C.ALPHA_CONTAIN, color=RED, lw=0.8, ls=":"); ax.text(-0.45, C.ALPHA_CONTAIN + 0.0015, "0.05", color=RED, fontsize=6, ha="left")
+            ax.set_ylim(0, 0.1)
+        else:
+            ax.set_ylim(0, max(vals) * 1.3)
+        ax.set_xticks(range(len(cols))); ax.set_xticklabels([c[0] for c in cols], fontsize=6, rotation=0); ax.tick_params(axis="y", labelsize=6)
+        ax.set_title(title, fontsize=7.5)
+    save(fig, "fig7_shift")
 
 
 # ----------------------------------------------------------------------------- Figure 5: exposure
@@ -184,7 +273,7 @@ def figure_exposure(exp_by_cap: pd.DataFrame) -> None:
     ax.set_xlabel("review capacity c (packets a responder clears per incident before the deadline)")
     ax.set_ylabel("EXP: incidents with an unauthorised\neffect still live at the deadline")
     ax.set_ylim(-0.02, 1.02); ax.legend(frameon=False, ncol=1, fontsize=6.2, loc="center left", bbox_to_anchor=(1.01, 0.5))
-    save(fig, "fig5_exposure")
+    save(fig, "fig4_exposure")
 
 
 # ----------------------------------------------------------------------------- Figure 6: shift
@@ -203,7 +292,7 @@ def figure_shift(by_cond_orig: dict, by_cond_recal: dict) -> None:
             ax.text(i - w / 2, p + 0.004, f"{p:.3f}", ha="center", fontsize=6.3); ax.text(i + w / 2, q + 0.004, f"{q:.3f}", ha="center", fontsize=6.3)
     axes[0].set_ylabel("share of eligible incidents (untouched 120 shift incidents)")
     axes[0].legend(frameon=False, fontsize=6.3, loc="upper left")
-    save(fig, "fig6_shift")
+    save(fig, "fig7_shift")
 
 
 # ----------------------------------------------------------------------------- Figure 7: live loop
@@ -221,13 +310,14 @@ def figure_live(ub_rows: pd.DataFrame, modes: dict) -> None:
         for b, v in zip(bars, vals):
             ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.8, str(v), ha="center", fontsize=5.8, color=col)
     ax.set_xticks(x); ax.set_xticklabels([names[m] for m in order])
-    ax.set_ylabel("count over the 120 live-loop incidents")
+    n_inc = int(ub_rows["task_id"].nunique()) if "task_id" in ub_rows else 120
+    ax.set_ylabel(f"count over {n_inc} incidents\n× 2 handoff claims")
     ax.legend(frameon=False, fontsize=6.2, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.22))
     ymax = max(modes[m]["confirmed_closed"] for m in order) * 1.3 + 5
     ax.set_ylim(0, ymax)
     late = modes.get("late_evidence", {})
     ax.text(x[1], ymax * 0.93, "late entries contained: " + ("all" if late.get("late_contained_all") else "not all"), ha="center", fontsize=6.3, color=NAVY)
-    save(fig, "fig7_live_loop")
+    save(fig, "fig6_live_loop")
 
 
 # ----------------------------------------------------------------------------- tables
