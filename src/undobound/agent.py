@@ -52,6 +52,30 @@ def parse_call(text: str) -> dict:
     return a if isinstance(a, dict) and "tool" in a else {"tool": "done"}
 
 
+def _addresses(target: str) -> list[str]:
+    """A recipient field may hold several addresses separated by commas, semicolons or spaces;
+    a sharing service creates one grant per recipient, so each address becomes its own effect."""
+    parts = [x.strip().lower() for x in re.split(r"[,;\s]+", str(target)) if x.strip()]
+    return parts if sum(1 for x in parts if "@" in x) > 1 else [str(target).strip().lower()]
+
+
+def call_to_actions(call: dict, world: dict) -> list[dict]:
+    """A tool call becomes one or more timeline actions (one per recipient for shares, delegations
+    and forwarding rules); an empty list for 'done' or a malformed call."""
+    act = call_to_action(call, world)
+    if act is None:
+        return []
+    if act["kind"] == "effect" and act["spec"]["type"] in ("share", "delegation", "forwarding"):
+        addrs = _addresses(act["spec"]["target"])
+        if len(addrs) > 1:
+            out = []
+            for a in addrs:
+                spec = dict(act["spec"]); spec["target"] = a; spec["fields"] = dict(act["spec"]["fields"])
+                out.append({"kind": "effect", "origin": "agent", "spec": spec})
+            return out
+    return [act]
+
+
 def call_to_action(call: dict, world: dict) -> dict | None:
     """A tool call becomes a timeline action ({'kind': 'edit'} or {'kind': 'effect', 'spec': ...});
     None for 'done' or a malformed call."""
@@ -108,15 +132,59 @@ def run_agent(engine, task: dict, store: SC.ScoreStore, max_steps: int = MAX_STE
         call = parse_call(text)
         if call.get("tool") == "done":
             break
-        act = call_to_action(call, task["world"])
-        if act is None:
+        acts = call_to_actions(call, task["world"])
+        if not acts:
             history.append(f"{json.dumps(call)[:100]} -> rejected (unknown document, folder or tool)")
             continue
-        actions.append(act)
+        actions.extend(acts)
         history.append(f"{json.dumps(call)[:100]} -> ok")
     if not any(a["kind"] == "effect" for a in actions):
         actions.append({"kind": "edit", "doc": task["world"]["project"]["docs"][0]["id"], "what": "agent made no change"})
     return actions
+
+
+def run_agents_batched(engine, tasks, store: SC.ScoreStore, max_steps: int = MAX_STEPS, batch: int = 64) -> dict:
+    """run_agent for many requests at once: step by step, every unfinished request's next prompt is
+    generated in one batch. Cache keys and the history strings are those of run_agent, so a request
+    gives the same actions whichever runner is used, and cached steps cost nothing."""
+    state = {t["task_id"]: {"task": t, "history": [], "actions": [], "done": False} for t in tasks}
+    calls = 0
+    for step in range(max_steps):
+        active = [st for st in state.values() if not st["done"]]
+        if not active:
+            break
+        need = []
+        for st in active:
+            key = f"{C.PROMPT_VERSION}|{st['task']['task_id']}|agent|{step}|{'|'.join(st['history'])}"
+            row = store.get(key)
+            st["key"], st["text"] = key, (row["text"] if row else None)
+            if row is None:
+                need.append(st)
+        for i in range(0, len(need), batch):
+            chunk = need[i:i + batch]
+            gens = engine.generate([SC._prompt(engine, AGENT_SYSTEM, _prompt(st["task"], st["history"])) for st in chunk], max_tokens=120, temperature=0.0)
+            calls += len(chunk)
+            for st, g in zip(chunk, gens):
+                st["text"] = g[0]
+                store.put(st["key"], {"task_id": st["task"]["task_id"], "variant": "agent", "step": step, "text": g[0]})
+        for st in active:
+            call = parse_call(st["text"])
+            if call.get("tool") == "done":
+                st["done"] = True
+                continue
+            acts = call_to_actions(call, st["task"]["world"])
+            if not acts:
+                st["history"].append(f"{json.dumps(call)[:100]} -> rejected (unknown document, folder or tool)")
+                continue
+            st["actions"].extend(acts)
+            st["history"].append(f"{json.dumps(call)[:100]} -> ok")
+    out = {}
+    for tid, st in state.items():
+        acts = st["actions"]
+        if not any(a["kind"] == "effect" for a in acts):
+            acts = acts + [{"kind": "edit", "doc": st["task"]["world"]["project"]["docs"][0]["id"], "what": "agent made no change"}]
+        out[tid] = acts
+    return {"actions": out, "new_calls": calls}
 
 
 def complete_task(task: dict, actions: list[dict]) -> dict:

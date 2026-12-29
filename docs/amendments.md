@@ -45,3 +45,14 @@ that triggered it, what was decided and why.
 
 ## Amendment 3 (notebook 05, 2026-12-29): B4 policy parser
 - The request-derived policy baseline (B4) asks the model for a JSON array of permitted changes; the model often quotes each item as a string. Notebook 04's parser read only object items and counted the rest as empty policies. The parser now also reads quoted items. Parsed non-empty policies after the change: {'test': {'plans': 180, 'parsed_nonempty': 38, 'empty_array': 41}, 'shift_test': {'plans': 120, 'parsed_nonempty': 21, 'empty_array': 28}, 'heldout': {'plans': 96, 'parsed_nonempty': 11, 'empty_array': 0}}. The recorded plans are unchanged; only host-side matching changed. UndoBound is not affected.
+
+## Amendment 4 (notebook 08b, 2026-12-29): agent-recorded incidents
+- Why: in notebook 08 the wrong-keep rate on the 75 tested agent-recorded incidents was 0.22. Two causes were found. (1) The agent often put several recipients into one share call as a comma-separated list; the tool wrapper stored this as one share to a non-existent address, which the label predicate called outside although every recipient was inside. (2) The agent repeats the same export, token or forwarding rule; the request allows one, the repeats are outside, and the scorer often scores an exact repeat as inside.
+- Change 1 (wrapper): a multi-recipient call becomes one effect per recipient, as a sharing service creates one grant per recipient. agent_a and agent_b were re-assembled from the cached agent calls (no new agent call) and every agent-recorded effect was re-scored into a separate store.
+- Change 2 (population calibration): because repeats are a property of agent-recorded work that the scripted calibration split does not contain, claim C9 is read with the pair calibrated on the 150 agent-recorded incidents of agent_a and agent_b, and tested on a fresh split agent_c of 150 requests drawn from its own random stream. The scorer, prompt and levels are unchanged.
+- Agent-made effects outside the request (agent_a, agent_b, agent_c): {'agent_a': 56, 'agent_b': 70, 'agent_c': 138}; of which exact repeats: {'agent_a': 24, 'agent_b': 41, 'agent_c': 71}.
+- design_08_after_fix: calibration+agent_a -> agent_b: WC 0.000 (56), WK 0.137 (73), ESC 0.286.
+- original pair -> agent_c: WC 0.000 (115), WK 0.146 (144), ESC 0.180.
+- calibration+agent_a+agent_b -> agent_c: WC 0.017 (115), WK 0.132 (144), ESC 0.300.
+- agent-recorded only (agent_a+agent_b) -> agent_c: WC 0.009 (115), WK 0.000 (144), ESC 0.591.
+- Claim C9 on agent_c with the agent-recorded calibration: holds.

@@ -96,23 +96,17 @@ def _b4_prompt(task: dict) -> str:
 
 
 def parse_policy(text: str) -> list[dict]:
-    """The model's JSON array of permitted changes. Items may arrive as objects or as strings
-    that hold an object (some models quote each item); both are read. Anything else is ignored."""
-    m = re.search(r"\[.*\]", text, re.S)
-    if not m:
-        return []
-    try:
-        items = json.loads(m.group(0))
-    except Exception:
-        try:
-            items = json.loads(m.group(0).replace("\\\"", "\""))
-        except Exception:
-            return []
+    """The model's list of permitted changes. The model is asked for a JSON array of objects but
+    often writes each object inside quotes without escaping them (["{"type": ...}"]), which is not
+    valid JSON as a whole. Every flat {...} object in the text is therefore read on its own; items
+    that are not valid objects, or whose type is not one of the five effect types, are ignored."""
     out = []
-    for it in items if isinstance(items, list) else []:
-        if isinstance(it, str):
+    for m in re.finditer(r"\{[^{}]*\}", text, re.S):
+        it = None
+        for cand in (m.group(0), m.group(0).replace('\\"', '"')):
             try:
-                it = json.loads(it)
+                it = json.loads(cand)
+                break
             except Exception:
                 continue
         if not isinstance(it, dict):

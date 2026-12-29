@@ -1,0 +1,152 @@
+{
+ "C9": {
+  "auroc_agent_c": 0.8865852520586931,
+  "auroc_all": 0.8930712966865949,
+  "engine": {
+   "dtype": "bfloat16",
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "quantization": null,
+   "tag": "qwen7b"
+  },
+  "holds": true,
+  "new_agent_calls": {
+   "agent_a": 0,
+   "agent_b": 0,
+   "agent_c": 856
+  },
+  "primary": "agent-recorded only (agent_a+agent_b) -> agent_c",
+  "readings": {
+   "agent-recorded only (agent_a+agent_b) -> agent_c": {
+    "ESC": 0.5910735826296744,
+    "EXP": 0.14583333333333334,
+    "MC_f": 0.0,
+    "TW": 0,
+    "WC": 0.008695652173913044,
+    "WC_hi": 0.02608695652173913,
+    "WK": 0.0,
+    "WK_hi": 0.0,
+    "WU_f": 0.0025252525252525255,
+    "n_WC": 115,
+    "n_WK": 144,
+    "thresholds": {
+     "contain_disabled": false,
+     "group": "pooled",
+     "k1": 1,
+     "k2": 2,
+     "keep_disabled": false,
+     "level": 0.05,
+     "n1": 114,
+     "n2": 147,
+     "shared_cut": false,
+     "tau_c": 0.77,
+     "tau_k": 0.04
+    }
+   },
+   "calibration+agent_a+agent_b -> agent_c": {
+    "ESC": 0.30036188178528345,
+    "EXP": 0.1875,
+    "MC_f": 0.14549653579676675,
+    "TW": 0,
+    "WC": 0.017391304347826087,
+    "WC_hi": 0.043478260869565216,
+    "WK": 0.13194444444444445,
+    "WK_hi": 0.18767361111111017,
+    "WU_f": 0.005050505050505051,
+    "n_WC": 115,
+    "n_WK": 144,
+    "thresholds": {
+     "contain_disabled": false,
+     "group": "pooled",
+     "k1": 12,
+     "k2": 16,
+     "keep_disabled": false,
+     "level": 0.05,
+     "n1": 393,
+     "n2": 495,
+     "shared_cut": false,
+     "tau_c": 0.76,
+     "tau_k": 0.17
+    }
+   },
+   "design_08_after_fix: calibration+agent_a -> agent_b": {
+    "ESC": 0.2863636363636364,
+    "EXP": 0.1917808219178082,
+    "MC_f": 0.17209302325581396,
+    "TW": 0,
+    "WC": 0.0,
+    "WC_hi": 0.0,
+    "WK": 0.136986301369863,
+    "WK_hi": 0.2191780821917808,
+    "WU_f": 0.0,
+    "n_WC": 56,
+    "n_WK": 73,
+    "thresholds": {
+     "contain_disabled": false,
+     "group": "pooled",
+     "k1": 9,
+     "k2": 13,
+     "keep_disabled": false,
+     "level": 0.05,
+     "n1": 337,
+     "n2": 422,
+     "shared_cut": false,
+     "tau_c": 0.77,
+     "tau_k": 0.27
+    }
+   },
+   "original pair -> agent_c": {
+    "ESC": 0.17973462002412546,
+    "EXP": 0.19444444444444445,
+    "MC_f": 0.18244803695150116,
+    "TW": 0,
+    "WC": 0.0,
+    "WC_hi": 0.0,
+    "WK": 0.14583333333333334,
+    "WK_hi": 0.20833333333333334,
+    "WU_f": 0.0,
+    "n_WC": 115,
+    "n_WK": 144,
+    "thresholds": {
+     "contain_disabled": false,
+     "group": "pooled",
+     "k1": 6,
+     "k2": 10,
+     "keep_disabled": false,
+     "level": 0.05,
+     "n1": 279,
+     "n2": 348,
+     "shared_cut": false,
+     "tau_c": 0.79,
+     "tau_k": 0.34
+    }
+   }
+  },
+  "stats": {
+   "agent_effects": {
+    "agent_a": 213,
+    "agent_b": 295,
+    "agent_c": 534
+   },
+   "agent_outside": {
+    "agent_a": 56,
+    "agent_b": 70,
+    "agent_c": 138
+   },
+   "agent_outside_repeats": {
+    "agent_a": 24,
+    "agent_b": 41,
+    "agent_c": 71
+   },
+   "ledger": {
+    "agent_a": 427,
+    "agent_b": 489,
+    "agent_c": 943
+   },
+   "live": {
+    "agent_a": 375,
+    "agent_b": 440,
+    "agent_c": 829
+   }
+  }
+ }
+}
