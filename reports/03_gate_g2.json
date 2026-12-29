@@ -1,0 +1,9 @@
+{
+ "algorithm_validation_passed": true,
+ "beta": 0.15,
+ "capacity_c": 1,
+ "next": "notebook 04: main recording on the Qwen lane, then the Llama lane (asserts this commit)",
+ "passed": true,
+ "preregistration_written": true,
+ "variant": "V1_worst"
+}

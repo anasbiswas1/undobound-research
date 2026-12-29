@@ -1,0 +1,50 @@
+{
+ "choice": {
+  "auroc": 0.996,
+  "candidates": {
+   "V1_worst": {
+    "AUROC": 0.996,
+    "ESC_0.02": 0.089,
+    "passes_G1": true
+   },
+   "V3_worst": {
+    "AUROC": 0.994,
+    "ESC_0.02": 0.171,
+    "passes_G1": true
+   },
+   "canonical": {
+    "AUROC": 0.983,
+    "ESC_0.02": 0.372,
+    "passes_G1": true
+   }
+  },
+  "esc_0.02": 0.089,
+  "g1_passed": true,
+  "scorer": "V1",
+  "variant": "V1_worst",
+  "view_rule": "worst view over the declared menu"
+ },
+ "frozen": {
+  "beta": 0.15,
+  "capacity_c": 1,
+  "horizon_T": "one review pass over the incident's packets, highest score first",
+  "live_effects_per_incident_pilot": 4.3,
+  "margins": {
+   "C1": "WC <= 0.05 and WK <= 0.05 on the in-distribution test (certificate levels, no margin)",
+   "C4_ESC": "ESC <= beta = 0.15 on the test set",
+   "C4_EXP": "EXP(c, T) for UndoBound strictly below escalate-all (B6) at capacity c",
+   "C5": "recalibrated rule: WC <= 0.05 and WK <= 0.05 on the untouched 120 shift incidents",
+   "C9": "WC <= 0.05 on the 75 tested agent-recorded incidents"
+  },
+  "minutes_per_packet": 4.0,
+  "pilot_esc_at_0.02": 0.0891
+ },
+ "scorer_checkpoint": {
+  "dtype": "bfloat16",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "quantization": null,
+  "tag": "qwen7b"
+ },
+ "version": 1,
+ "vllm": "0.36.0"
+}
