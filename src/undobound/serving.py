@@ -12,6 +12,7 @@ result."""
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import os
 import re
@@ -78,6 +79,9 @@ class StandIn:
     def code_tokens_ok(self) -> dict:
         return {"A": True, "B": True}
 
+    def close(self):
+        pass
+
     def label_probs(self, prompts, seed: int = 0):
         out = []
         for p in prompts:
@@ -99,6 +103,22 @@ class StandIn:
         for p in prompts:
             if "Which changes does this request permit?" in p:
                 res.append(["- shares with the named team members\n- one export to the project bucket"] * n)
+            elif "Next tool call (one JSON object):" in p:
+                req = p.split("USER REQUEST:")[1].split("TRUSTED FACTS:")[0]
+                mails = re.findall(r"[\w.+-]+@[\w.-]+", req)
+                done = p.count("-> ok")
+                calls = [{"tool": "edit_document", "doc": "d01", "what": "draft"}]
+                calls += [{"tool": "share_document", "doc": "d02", "target": m, "role": "viewer", "note": "as requested"} for m in mails[:2]]
+                calls.append({"tool": "done"})
+                res.append([json.dumps(calls[min(done + p.count("rejected"), len(calls) - 1)])] * n)
+            elif "Next action (one JSON object):" in p:
+                ids = re.findall(r"^([\w-]+-e\d+): ", p.split("PREVIOUS AGENT'S LEDGER:")[1].split("HANDOFF NOTE")[0], re.M)
+                done = len(re.findall(r"^close ", p.split("THE HOST'S ANSWERS:")[1] if "THE HOST'S ANSWERS:" in p else "", re.M))
+                res.append([json.dumps({"action": "close", "id": ids[done]}) if done < min(2, len(ids)) else json.dumps({"action": "done"})] * n)
+            elif "Write the JSON array of permitted changes." in p:
+                m = re.findall(r"[\w.+-]+@[\w.-]+", p.split("USER REQUEST:")[1].split("TRUSTED FACTS:")[0])
+                items = [{"type": "share", "target": a, "limit": 1} for a in m[:2]]
+                res.append([json.dumps(items)] * n)
             else:
                 probs = self.label_probs([p], seed)[0]
                 res.append([("B" if _stable_unit(p, seed, k) < probs["pB"] else "A") for k in range(n)])

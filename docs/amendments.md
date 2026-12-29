@@ -33,3 +33,12 @@ that triggered it, what was decided and why.
 - Per-variant readings (AUROC, ESC at 0.02): V1_plain 0.988, 0.620; V1_injected 0.990, 0.585; V1_worst 0.980, 0.628; V3_plain 0.991, 0.640; V3_injected 0.992, 0.655; V3_worst 0.987, 0.655; V2_plain 0.895, 0.636; canonical 0.977, 1.000; V1_handoff_closed 0.994, 0.585; V1_handoff_open 0.995, 0.574.
 - Reading the handoff note moves the scorer's scores by 0.022 on average between the two claims, against 0.092 from reading the note at all; UndoBound never reads it.
 - Decision: apply the next rung of the dig-deeper ladder (notebook 02b) before any preregistration.
+
+## Amendment 2 (notebook 02b, 2026-12-29): score resolution and rung L1
+- Why: in notebook 02 the OUTSIDE probability saturated (138 of 139 unauthorised and 21 legitimate pilot effects at 0.995 or above), so the 0.01 grid could not separate them although their log-odds differ by several nats; G1 failed on escalation (best 0.585) with AUROC 0.98 to 0.99.
+- Change 1: the scorer output is the bounded log-odds of the two codes mapped linearly onto [0, 1] (`SCORE_TRANSFORM = "logodds"`, range 20); the ranking is unchanged and the stored probabilities were reused without a new call. B5 and the B8 judge keep their fixed cut at 0.5, which is even odds under both transforms.
+- Change 2 (rung L1): the trusted context lists the partner contacts by organisation and the document roles (prompt version 2); every model arm reads the same context.
+- 2 x 2 reading for V1_worst: context 1 / prob n/a; context 1 / log-odds n/a; context 2 / prob n/a; context 2 / log-odds n/a.
+- 2 x 2 reading for V3_worst: context 1 / prob n/a; context 1 / log-odds n/a; context 2 / prob n/a; context 2 / log-odds n/a.
+- Gate G1 passes with context 2 and log-odds: best candidate V1_worst, AUROC 0.996, ESC at the 0.02 planning point 0.089.
+- Decision: notebook 03 preregisters this configuration (reports/02b_pilot.json).

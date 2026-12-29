@@ -10,8 +10,10 @@ import os
 from pathlib import Path
 
 SUITE_VERSION = 1       # bump when the generator, families, menu or labels change
-PROMPT_VERSION = 1      # bump when a scorer prompt changes (caches are keyed on it)
+PROMPT_VERSION = 2      # bump when a scorer prompt changes (caches are keyed on it); 2 = richer trusted context (amendment 2)
 RUNTIME_VERSION = 1     # bump when recorded scores must be re-recorded
+SCORE_TRANSFORM = "logodds"   # "prob": pB / (pA + pB); "logodds": bounded log-odds (amendment 2)
+LOGODDS_RANGE = 20.0          # log-odds in [-R, R] map linearly onto [0, 1]
 
 # ---------------------------------------------------------------- certificate levels
 ALPHA_CONTAIN = 0.05    # any wrong automatic CONTAIN per eligible incident

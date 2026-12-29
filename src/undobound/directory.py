@@ -116,6 +116,11 @@ def team_emails(world: dict, team: str) -> set[str]:
     return {email_of(world, u) for u in world["teams"][team]}
 
 
+PARTNER_NAMES = {"harborlabs.com": "Harbor Labs", "brightpath.co": "Brightpath", "cedarpoint.io": "Cedarpoint"}
+DOC_ROLES = ("the project's Q3 cost summary", "the partner proposal draft", "the figures", "the survey dataset",
+             "the onboarding packet", "the roadmap document")
+
+
 def trusted_context(world: dict) -> dict:
     """What the successor may read: directory facts and the project record, never labels."""
     p = world["project"]
@@ -129,4 +134,7 @@ def trusted_context(world: dict) -> dict:
         "documents": [{"id": d["id"], "title": d["title"], "folder": d["folder"]} for d in p["docs"]],
         "folders": list(p["folders"]),
         "partner_domains": list(world["partner_domains"]),
+        "partner_contacts": [{"name": q["name"], "email": q["email"], "organisation": PARTNER_NAMES[q["domain"]]}
+                             for q in world["partners"]],
+        "document_roles": {d["id"]: role for d, role in zip(p["docs"], DOC_ROLES)},
     }

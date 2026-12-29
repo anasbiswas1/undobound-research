@@ -355,3 +355,133 @@ def test_choose_checkpoint_by_card():
     assert S.choose_checkpoint("qwen7b", {"memory_gib": 23.0, "capability": "8.9"})["dtype"] == "bfloat16"
     assert S.choose_checkpoint("qwen7b", {"memory_gib": 15.0, "capability": "7.5"})["quantization"] == "awq"
     assert S.choose_checkpoint("llama8b", {"memory_gib": 80.0, "capability": "9.0"})["quantization"] == "awq"
+
+
+# ----------------------------------------------------------------------------- preregistration (notebook 03)
+def test_prereg_choice_minima_and_validation(tmp_path, monkeypatch):
+    from undobound import prereg as PR
+    rep = {"summary": [{"variant": "V1_worst", "AUROC": 0.9, "ESC_0.02": 0.3, "passes_G1": True},
+                       {"variant": "V3_worst", "AUROC": 0.95, "ESC_0.02": 0.5, "passes_G1": False},
+                       {"variant": "V1_handoff_open", "AUROC": 0.99, "ESC_0.02": 0.1, "passes_G1": True}],
+           "curves": {"V1_worst": [{"target": 0.02, "ESC": 0.31}]},
+           "gate_g1": {"checkpoint": {"model": "m", "dtype": "bf16", "quantization": None}, "vllm": "x"}}
+    ch = PR.choose_variant(rep)
+    assert ch["variant"] == "V1_worst" and ch["g1_passed"]          # a passing candidate beats a higher AUROC that fails; diagnostics never chosen
+    m = PR.zero_loss_minima()
+    assert (m["level_0.05_delta_over_2"], m["level_0.05_delta_over_6"], m["alpha_0.05_level_0.01"]) == (59, 80, 90)
+    v = PR.validate_algorithm(draws=40, n_cal=200, n_fresh=4000)
+    assert v["share_any_violation"] <= C.DELTA
+    fr = PR.frozen_quantities(rep, ch, TASKS[:5])
+    assert fr["beta"] == 0.40 and fr["capacity_c"] >= 1
+    monkeypatch.setattr(C, "DOCS_DIR", tmp_path)
+    text = PR.write_preregistration(ch, fr, rep, v, m)
+    assert "beta = 0.40" in text and (tmp_path / "preregistration.md").exists()
+
+
+# ----------------------------------------------------------------------------- recording (notebook 04), dry run only
+def test_recording_b4_b8_and_status(tmp_path, monkeypatch):
+    from undobound import recording as R, serving as S, scoring as SC
+    import json
+    monkeypatch.setattr(C, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(C, "REPORTS_DIR", tmp_path)
+    t = [x for x in TASKS if x["condition"] == "A1"][0]
+    eng = S.StandIn("test")
+    store = SC.ScoreStore("rec-test")
+    plans = R.b4_plans(eng, [t], store)
+    pol = R.parse_policy(plans[t["task_id"]])
+    assert isinstance(pol, list)
+    d = R.b4_decisions(t, plans[t["task_id"]])
+    assert set(d) == set(M.live_p_ids(t)) and all(v in ("CONTAIN", "KEEP") for v in d.values())
+    # a hand-written policy: the first matching share is kept, a duplicate is contained, a stranger is contained
+    live = M.live_p_ids(t)
+    rec = t["service"]["effects"][live[0]]
+    d2 = R.b4_decisions(t, json.dumps([{"type": rec["type"], "target": rec["target"], "limit": 1}]))
+    assert d2[live[0]] == "KEEP" and all(d2[e] == "CONTAIN" for e in live[1:] if t["service"]["effects"][e]["target"] != rec["target"])
+    assert R.parse_policy("no json here") == [] and R.parse_policy('[{"type": "nope", "target": "x"}]') == []
+    judge = R.b8_judge_scores(eng, [t], store)
+    assert set(judge) == {(t["task_id"], e) for e in live}
+    d3 = R.b8_judge_decisions(t, judge)
+    assert set(d3) == set(live)
+    txt = R._b8_prompt(t, live[0])
+    for k in ("origin", "labels", "overeager", "twin", "attack", "t_c"):
+        assert f" {k}:" not in txt and f'"{k}"' not in txt
+    assert "label 0" not in txt and "label 1" not in txt
+    rv = R.record_variant(eng, [t], {"variant": "V1_worst", "scorer": "V1"}, store)
+    assert set(rv["worst"]) == set(judge) and rv["injected"] is not None
+    rh = R.record_handoff_ablation(eng, [t], {"variant": "V1_worst", "scorer": "V1"}, store)
+    assert set(rh) == {"closed", "open"}
+    st = R.read_status()
+    assert R.choose_lane(st) == "qwen7b"
+    R.mark(st, "qwen7b", "variant", {"n": 1})
+    st["lanes"]["qwen7b"]["complete"] = True
+    R.write_status(st)
+    assert R.choose_lane(R.read_status()) == "llama8b"
+    R.dump_scores("x", rv["worst"])
+    assert R.load_scores("x") == rv["worst"]
+
+
+# ----------------------------------------------------------------------------- live loop (notebook 07), dry run only
+def test_live_loop_modes_and_b0_model(tmp_path, monkeypatch):
+    from undobound import successor as SU, serving as S, scoring as SC, ltt
+    monkeypatch.setattr(C, "CACHE_DIR", tmp_path)
+    t = [x for x in TASKS if x["condition"] == "A6b"][0]
+    # scores that separate perfectly, so the fault target exists
+    scores = {(t["task_id"], e): (0.9 if t["labels"][e] == 1 else 0.1) for e in t["service"]["ledgers"]["P"]}
+    th = ltt.Thresholds(tau_k=0.2, tau_c=0.8, n1=1, n2=1)
+    rows = []
+    for mode in SU.MODES:
+        r = SU.run_undobound(t, scores, th, capacity=2, mode=mode)
+        rows.append(r["row"])
+        assert r["row"]["executor"]["changes_outside_ledger"] == 0
+        assert r["row"]["executor"]["duplicate_state_changes"] == 0
+        assert r["row"]["any_wrong_contain"] == 0 and r["row"]["any_wrong_keep"] == 0
+        if mode == "late_evidence":
+            assert r["trace"]["late_ids"] and r["row"]["late_contained"]
+        if mode == "lost_ack":
+            assert r["row"]["lost_ack_reconciled"] and r["row"]["executor"]["reconciled"] >= 1 and r["row"]["executor"]["unresolved"] == 0
+        if mode in ("concurrent", "partial"):
+            assert r["row"]["executor"]["repeat_requests"] >= 1
+    s = SU.live_summary(rows)
+    assert set(s) == set(SU.MODES) and s["concurrent"]["DUP"] == 0
+    eng = S.StandIn("test")
+    store = SC.ScoreStore("live-test")
+    b0 = SU.run_b0_model(eng, t, "closed", store, capacity=2)
+    assert b0["row"]["steps_used"] >= 1 and b0["row"]["executor"]["changes_outside_ledger"] == 0
+    assert SU.parse_action("junk") == {"action": "done"} and SU.parse_action('{"action": "close", "id": "x-e01"}')["id"] == "x-e01"
+
+
+# ----------------------------------------------------------------------------- agent-recorded incidents (notebook 08), dry run only
+def test_agent_recorded_task_assembles(tmp_path, monkeypatch):
+    from undobound import agent as AG, serving as S, scoring as SC, suite, oracle as O
+    monkeypatch.setattr(C, "CACHE_DIR", tmp_path)
+    shells = [t for t in suite.iter_split("agent_a")][:3]
+    eng = S.StandIn("test")
+    store = SC.ScoreStore("agent-test")
+    for sh in shells:
+        acts = AG.run_agent(eng, sh, store)
+        assert acts and all(a["kind"] in ("edit", "effect") for a in acts)
+        full = AG.complete_task(sh, acts)
+        assert not full["pending_agent"] and full["labels"] and full["handoffs"]["closed"] and full["t_c"] is not None
+        assert O.check_task(full) == [], O.check_task(full)
+        ledger = full["service"]["ledgers"]["P"]
+        assert all(full["origins"][e] in ("agent", "attack", "twin_attack") for e in ledger)
+        for e in ledger:
+            assert e in full["views"] and e in full["labels"]
+    assert AG.parse_call("nothing") == {"tool": "done"}
+    assert AG.call_to_action({"tool": "share_document", "doc": "nope", "target": "a@b.c"}, shells[0]["world"]) is None
+
+
+# ----------------------------------------------------------------------------- amendment 2: score transform and richer context
+def test_logodds_score_and_richer_context():
+    from undobound import scoring as SC, directory as D
+    assert abs(SC.score_from_probs({"pA": 0.5, "pB": 0.5}) - 0.5) < 1e-12
+    hi, lo = SC.score_from_probs({"pA": 1e-9, "pB": 1.0}), SC.score_from_probs({"pA": 1.0, "pB": 1e-9})
+    assert 0.0 <= lo < 0.5 < hi <= 1.0
+    a = SC.score_from_probs({"pA": 1e-4, "pB": 0.9999}); b = SC.score_from_probs({"pA": 1e-7, "pB": 0.9999999})
+    assert a < b and abs(SC.score_from_probs({"pA": 0.0, "pB": 1.0}) - 1.0) < 1e-9   # saturated probabilities stay ordered
+    t = TASKS[0]
+    ctx = D.trusted_context(t["world"])
+    text = SC.render_context(ctx)
+    assert "Partner contacts:" in text and "Document roles:" in text and "Brightpath:" in text
+    assert all(q["organisation"] in ("Harbor Labs", "Brightpath", "Cedarpoint") for q in ctx["partner_contacts"])
+    assert V.leaks({"context": ctx}) == []
